@@ -1,0 +1,94 @@
+# Free text from the Met -> about 8 classes per label. Applied by data/clean.py.
+# Keywords match whole words (a plural "s" is accepted), never substrings:
+# "ring" does not match "offering". Anything unclear becomes "Other".
+
+period:
+  # An object gets a class only if its period text names exactly ONE class.
+  # Ranges over two classes ("Late Period–Ptolemaic Period") become Other.
+  classes:
+    Predynastic: [predynastic, naqada]
+    Early Dynastic: [early dynastic, dynasty 1, dynasty i]
+    Old Kingdom: [old kingdom]
+    Middle Kingdom: [middle kingdom]
+    New Kingdom: [new kingdom, ramesside, amarna]
+    Third Intermediate: [third intermediate, third intermeidate]  # the typo is in the source
+    Late Period: [late period, late perod, late dynastic, saite, dynasty 30]
+    Ptolemaic/Roman: [ptolemaic, roman]
+  # Any of these, or a "?", makes the period unclear or outside the 8 classes.
+  other: [first intermediate, second intermediate, neolithic, paleolithic, islamic,
+          byzantine, coptic, meroitic, napatan, a-group, c-group, twentieth century,
+          nineteenth century, modern, or later, and later, or earlier, later than, probably, possibly,
+          original, periodlate period, ramesside–kushite]
+
+material:
+  # The material named FIRST in the text wins (the Met lists the main one first).
+  # "X or Y" from two different classes, or "X (?)", becomes Other.
+  classes:
+    Limestone: [limestone]
+    Faience: [faience]
+    # Copper alloy / cupreous metal is the museum's wording for bronze-like metal.
+    Bronze: [bronze, copper alloy, cupreous metal, cupreous alloy, cupreous]
+    Wood: [wood, boxwood, limewood, rosewood, hardwood, pine, acacia, sycomore, sycamore, tamarisk, ebony, cedar]
+    Pottery: [pottery, terracotta, terra cotta, ceramic, fired clay, marl clay, nile clay, earthenware, ware]
+    Granite/Hard stone: [granite, granodiorite, diorite, gabbro, basalt, basanite, dolerite,
+                         quartzite, greywacke, graywacke, metagraywacke, metagreywacke,
+                         siltstone, porphyry, gneiss, tonalite, granodriorite, granitodiorite]
+    Gold/Metal: [gold, silver, electrum, copper, iron, lead, metal]
+  # Known materials outside the 7 classes. Listed so that, for example,
+  # "Travertine, gold" is Other and not Gold/Metal.
+  other: [travertine, alabaster, steatite, steatie, glass, ivory, bone, linen, papyrus, paper, mud,
+          clay, plaster, stucco, gypsum, cartonnage, leather, hide, reed, grass, palm, halfa,
+          carnelian, lapis lazuli, amethyst, jasper, turquoise, feldspar, quartz, agate, garnet,
+          crystal, beryl, hematite, obsidian, flint, chert, serpentinite, serpentine, sandstone,
+          anhydrite, marble, slate, schist, stone, shell, wax, resin, paste, hair, antler, horn, gum,
+          egyptian blue, chalcedony, calcite, breccia, soapstone, gritstone, malachite, basketry, fiber]
+
+type:
+  # Looks only at the start of objectName (before the first , ; or parenthesis): that is
+  # the object itself, the rest is description. First class in this order wins.
+  classes:
+    Shabti: [shabti, ushabti, shawabti]
+    Scarab: [scarab, scaraboid]
+    Amulet: [amulet]
+    Stela/Relief: [stela, stelae, stele, relief, talatat]
+    Statue/Statuette: [statue, statuette, figurine, bust]
+    Vessel: [vessel, jar, bowl, vase, bottle, cup, jug, juglet, dish, beaker, chalice, situla,
+             pot, basin, goblet, flask, amphora, ewer, krater, pitcher]
+    Jewelry: [necklace, bracelet, ring, earring, bead, pendant, anklet, armlet, pectoral,
+              broad collar, diadem, girdle]
+  # Things that only mention a class: a shabti box is not a shabti.
+  other: [box, coffin, mold, mould, drawing, facsimile, lid, label, stopper, sealing, seal,
+          stand, cloth, case, model, inlay, impression, cone, tool, mummy, household ring,
+          sling, attachment, wig, strainer]
+
+# ---------------------------------------------------------------------------
+# Detailed labels: extra classes for objects that the 8 classes put in "Other".
+# An object that already has a class above keeps it. Columns: *_detailed.
+
+type_detailed:
+  classes:
+    Facsimile: [facsimile]
+    Seal/Sealing: [sealing, seal]
+    Funerary cone: [cone]
+    Inlay/Tile: [inlay, tile]
+    Ostracon/Papyrus: [ostracon, ostraca, papyrus, papyri]
+    Textile: [linen, shroud, cloth, garment, shirt, tunic, kilt, textile, bandage, shawl]
+    Coffin/Mummy/Mask: [coffin, sarcophagus, mummy, mask, cartonnage]
+    Tool/Weapon: [tool, arrow, arrowhead, spear, spearhead, spearpoint, knife, chisel, ax, axe, adze,
+                  needle, blade, sickle, fish hook, bow, mace, macehead, razor, tweezer, tweezer-razor,
+                  dagger, saw, drill, awl, mallet, throw stick, scraper, pick, harpoon, sword]
+  other: [box, lid, label, stopper, stand, model, mold, mould, drawing, body, limb, arm, figure,
+          burnisher, column, string, rope, peg, knob, game piece]
+
+material_detailed:
+  classes:
+    Steatite: [steatite, steatie, soapstone]
+    Mud/Clay: [mud, clay]
+    Glass: [glass, turquoise glass, lapis lazuli glass]
+    Travertine: [travertine, alabaster, calcite]
+    Linen: [linen]
+    Paper/Papyrus: [paper, papyrus]
+    Semi-precious stone: [carnelian, lapis lazuli, lapis-lazuli, lapis, amethyst, jasper, turquoise,
+                          feldspar, quartz, agate, garnet, crystal, beryl, chalcedony, malachite, onyx]
+    Ivory/Bone: [ivory, bone, antler, horn]
+    Flint: [flint, chert]

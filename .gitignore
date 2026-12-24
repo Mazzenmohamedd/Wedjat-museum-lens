@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Data that is too big for git: rebuild it with the scripts in data/ or take it from Kaggle
+data/raw/
+data/images/
+data/_archive/
+data/kaggle_upload/
+*.tmp
+
+# Secrets
+.env
+kaggle.json
+
+# Features made by experiments/embed.py
+*.npz

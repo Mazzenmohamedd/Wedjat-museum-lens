@@ -1,0 +1,8 @@
+# Data stage
+requests>=2.32
+pandas>=2.2
+pyarrow>=17
+PyYAML>=6.0
+Pillow>=10.4
+scikit-learn>=1.10
+tqdm
