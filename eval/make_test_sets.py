@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EVAL = ROOT / "eval"
 NEGATIVES = 200
 SEED = 42
-SAME_PICTURE = 4  # mean difference of two small gray copies, from 0 to 255
+SAME_PICTURE = 4
 
 
 def is_color(path):

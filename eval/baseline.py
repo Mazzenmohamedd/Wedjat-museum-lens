@@ -41,7 +41,7 @@ def search(queries, index, ids):
     """Five best objects for each query. An object with several photos counts with its best one."""
     answers, similarity, margin = [], [], []
     for row in queries @ index.T:
-        order = np.argsort(-row)[:40]  # at most 5 photos per object, so these are at least 8 objects
+        order = np.argsort(-row)[:40]
         second = order[ids[order] != ids[order[0]]][0]
         answers.append(list(dict.fromkeys(ids[order]))[:5])
         similarity.append(row[order[0]])
@@ -81,7 +81,6 @@ def main(features_file):
     print(f"margin threshold {threshold:.3f}, chosen on val_multiview")
     metrics = report(results, threshold, by="margin")
 
-    # Real photos from the Grand Egyptian Museum: none of these objects is in the Met catalog
     gem = pd.read_csv(ROOT / "gem_test" / "labels.csv")
     gem_x = features["gem_test/images/" + gem.image]
     _, _, gem_margin = search(gem_x, index, ids)
@@ -94,11 +93,9 @@ def main(features_file):
     print("gem photos:", metrics["gem photos"])
     (OUT / "metrics.json").write_text(json.dumps({"margin_threshold": threshold, **metrics}, indent=2))
 
-    # Period, material and type: one linear classifier each, on the main photo
     df = pd.read_parquet(ROOT / "data" / "catalog.parquet")
     x = features["data/images/" + df.image]
     test = df[df.split == "test"][["object_id"]].copy()
-    # The app would search both catalogs, and say "not in the catalog" below the threshold
     extra = gem_catalog()
     answers, _, margin = search(gem_x, np.vstack([index, features[extra.path]]), np.append(ids, extra.object_id))
     gem_predictions = gem[["image"]].copy()

@@ -66,18 +66,16 @@ def crop(image, rng):
 
 def object_mask(image):
     """1 where the object is, 0 on the plain museum background."""
-    scale = 160 / max(image.shape)  # a small copy is enough, and much faster
+    scale = 160 / max(image.shape)
     small = cv2.resize(image, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
     h, w = small.shape[:2]
 
-    # The background is a smooth color: fit it on the edges of the photo, the object differs from it
     y, x = np.mgrid[-1:1:h * 1j, -1:1:w * 1j]
     terms = np.stack([np.ones((h, w)), x, y, x * y, x ** 2, y ** 2], axis=-1)
     edge = (abs(x) > 0.9) | (abs(y) > 0.9)
     weights = np.linalg.lstsq(terms[edge], small[edge].astype(float), rcond=None)[0]
     different = np.abs(small - terms @ weights).max(axis=2) > 25
 
-    # grabCut makes the outline precise
     mask = np.where(different, cv2.GC_PR_FGD, cv2.GC_PR_BGD).astype(np.uint8)
     mask[edge & ~different] = cv2.GC_BGD
     if 0.02 < different.mean() < 0.95:
@@ -85,7 +83,7 @@ def object_mask(image):
         cv2.grabCut(small, mask, None, np.zeros((1, 65)), np.zeros((1, 65)), 2, cv2.GC_INIT_WITH_MASK)
     mask = np.isin(mask, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8)
     sizes = cv2.connectedComponentsWithStats(mask)[2][1:, cv2.CC_STAT_AREA]
-    if max(sizes, default=0) < 0.02 * mask.size:  # only crumbs found: use the whole photo
+    if max(sizes, default=0) < 0.02 * mask.size:
         mask[:] = 1
     mask = mask.astype(np.float32)
     return cv2.resize(mask, (image.shape[1], image.shape[0]))

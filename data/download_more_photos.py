@@ -27,7 +27,7 @@ def missing_photos(df):
         record = json.loads((DATA / "raw" / f"{object_id}.json").read_text(encoding="utf-8"))
         urls = (record.get("additionalImages") or [])[:MAX_PHOTOS - 1]
         for number, url in enumerate(urls, start=1):
-            name = f"{object_id}_{number}.jpg"  # the numbering of data/images
+            name = f"{object_id}_{number}.jpg"
             if name not in extras:
                 photos.append((object_id, web_large(url), name))
     return photos

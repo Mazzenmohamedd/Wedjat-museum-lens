@@ -35,12 +35,10 @@ from clean import add_labels
 
 DATA = Path(__file__).resolve().parent
 OUT = DATA / "images_gem"
-# Records and photos collected from gem.eg, pinned to one commit
 REPO = "https://raw.githubusercontent.com/AHMED996552/GEM/a7221f3aa653f32c762e89df1e1e9bff58cfcaca/data/GEM_dataset/"
 ID_BASE = 90_000_000
-MAX_SIDE = 512  # like the Met images
+MAX_SIDE = 512
 
-# The type rules read the start of objectName. These titles do not start with the kind of object.
 OBJECT_NAMES = {
     2564: "Statuette, hawk",
     48136: "Statue, colossal, king",
@@ -111,7 +109,6 @@ def main():
             "is_bw": False,
             "image_group": object_id,
             "split": "index",
-            # Not in the Met catalog: for the result page
             "title_ar": a["name"]["ar"],
             "gallery": a["gallery"]["en"],
             "description": a["description"]["en"],

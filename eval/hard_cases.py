@@ -28,7 +28,6 @@ def choose(folder):
                                (visitor[visitor.in_catalog & (visitor.distortion == "background")], "background", 5),
                                (clean[~clean.in_catalog], "not in the catalog", 5)):
         table = table.assign(case=case, answer=table.answers.str[0])
-        # An answer with the same title, period and medium is not interesting
         mistake = table.object_id.map(described) != table.answer.map(described)
         parts.append(table[mistake].nlargest(count, "similarity"))
     return pd.concat(parts)[["case", "query_path", "object_id", "answer", "similarity"]]
