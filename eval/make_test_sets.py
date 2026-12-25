@@ -8,8 +8,10 @@ completely, so the right answer for them is "Not in catalog".
 
 Output, in eval/:
   val_multiview.csv, test_multiview.csv   query_path, object_id, in_catalog
-  index_photos.csv                        path, object_id: every photo that the index may contain
+  index_photos.csv                        path, object_id: every photo that the index may contain,
+                                          with the ones of data/download_more_photos.py
 """
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EVAL = ROOT / "eval"
 NEGATIVES = 200
 SEED = 42
+SAME_PICTURE = 4  # mean difference of two small gray copies, from 0 to 255
 
 
 def is_color(path):
@@ -28,6 +31,32 @@ def is_color(path):
         image.draft("RGB", (64, 64))
         pixels = np.asarray(image.convert("RGB").resize((64, 64)), int)
     return (pixels.max(axis=2) - pixels.min(axis=2)).mean() >= 2
+
+
+def file_hash(path):
+    return hashlib.md5((ROOT / path).read_bytes()).hexdigest()
+
+
+def small_gray(path):
+    with Image.open(ROOT / path) as image:
+        image.draft("L", (128, 128))
+        return np.asarray(image.convert("L").resize((32, 32)), float)
+
+
+def more_views(queries):
+    """The extra photos, without the pictures that are also a query.
+
+    A group photo belongs to several objects, so the file of a query can come back under another object.
+    """
+    more = pd.read_csv(ROOT / "data" / "more_photos.csv")
+    more = more[~more.path.map(file_hash).isin(set(queries.query_path.map(file_hash)))]
+    query_of = queries.set_index("object_id").query_path
+    keep = []
+    for path, object_id in zip(more.path, more.object_id):
+        query = query_of.get(object_id)
+        same = query is not None and np.abs(small_gray(path) - small_gray(query)).mean() < SAME_PICTURE
+        keep.append(not same)
+    return more[keep]
 
 
 def make_queries(df, split):
@@ -49,6 +78,7 @@ def make_index(df, queries):
                  for image, extras in zip(df.image, df.extra_images)],
         "object_id": df.object_id,
     }).explode("path")
+    photos = pd.concat([photos, more_views(queries)])
     removed = queries.object_id[~queries.in_catalog]
     return photos[~photos.path.isin(queries.query_path) & ~photos.object_id.isin(removed)]
 

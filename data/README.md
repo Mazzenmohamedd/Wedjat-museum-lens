@@ -46,7 +46,9 @@ train = df[df.split == "train"]          # image path: "data/images/" + row.imag
 | Images | 22,154, longest side at most 512 px |
 | Objects with 2 images | 8,659 |
 
-Each object has at most 2 images, even when the Met has more.
+Each object has at most 2 images here, even when the Met has more. `download_more_photos.py` gets the others, up to
+5 per object: 8,697 photos in `images_more/`, listed in `more_photos.csv`. They are only for the search index.
+12 more are listed by the Met but do not download.
 
 ## `catalog.parquet`
 

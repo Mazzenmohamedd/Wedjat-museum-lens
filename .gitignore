@@ -30,3 +30,6 @@ eval/visitor_images/
 # Made by eval/baseline.py
 eval/baseline/photos.csv
 eval/baseline/results_*.parquet
+
+# More views from the Met, made by data/download_more_photos.py
+data/images_more/

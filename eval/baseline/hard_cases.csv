@@ -1,6 +1,6 @@
 case,query_path,object_id,title,answer,answer_title,similarity,reason
 wrong object,data/images/549108_1.jpg,549108,Bowl of Jujubes,549028,Bowl of Jujube Berries,0.948,"Two bowls of the same fruit, almost the same object"
-wrong object,data/images/558480_1.jpg,558480,"String of beads, barrel and one acacia",558482,String of beads with scarab,0.946,"Sets of beads from one find: the photo shows four strings, the catalog photo only one"
+wrong object,data/images/558480_1.jpg,558480,"String of beads, barrel and one acacia",555834,String of beads,0.946,"Sets of beads from one find: the photo shows four strings, the catalog photo only one"
 wrong object,data/images/554366_1.jpg,554366,Funerary Cone of the Overseer of Sculptors Su,559384,Funerary Cone of the High Priest of Amun Hapuseneb,0.941,"The cone is seen from the side, the text that identifies it is hardly visible"
 wrong object,data/images/544419_1.jpg,544419,Bead Necklace,555791,Necklace,0.931,"Same purple beads, only the arrangement of the string differs"
 wrong object,data/images/553076_1.jpg,553076,"Shabti of the Treasurer of Lower Egypt Pa-abumeh, called Psamtik-seneb",553203,Shabti of the Commander of the Royal Fleet Tjanenhebu,0.926,Shabti seen from the side: the text and face are hidden
@@ -16,6 +16,6 @@ background,eval/visitor_images/544169_1_background.jpg,544169,"The Chief of Poli
 background,eval/visitor_images/552576_1_background.jpg,552576,Funerary Cone of Mutirdis,552574,Funerary Cone,0.809,"Cone from the side, on a new background"
 not in the catalog,data/images/552303_1.jpg,552303,Small saucer,552304,Small saucer,0.938,"Two saucers of the same kind, no visible difference"
 not in the catalog,data/images/329896_1.jpg,329896,Cup of Nesikhonsu,553730,Cup of Nesikhonsu,0.918,"Twin cup of the same owner, and the text is on the other side"
-not in the catalog,data/images/549579_1.jpg,549579,Two-Handled Jar from Tutankhamun's Embalming Cache,544020,Two-Handled Ointment Jar,0.917,"Same shape in another material: pottery, not travertine"
+not in the catalog,data/images/549579_1.jpg,549579,Two-Handled Jar from Tutankhamun's Embalming Cache,547627,Large Krater with Strap Handles,0.917,"Same shape in another material: pottery, not travertine"
 not in the catalog,data/images/559799_1.jpg,559799,Scarab Inscribed for the [God's] Wife Hatshepsut,559905,Scarab Inscribed with a Hieroglyphic Motif,0.912,Side of a scarab: all look the same
 not in the catalog,data/images/549165_1.jpg,549165,Scarab with the Throne Name of Thutmose I,560183,Scarab from Rennefer's Burial,0.911,Back of a scarab: the inscription cannot be seen
