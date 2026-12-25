@@ -1,9 +1,3 @@
-"""Which encoder finds the most objects? Only the val photos are used: test is for the final choice.
-
-    python index/compare_encoders.py resnet50 clip siglip dinov2-small dinov2-base siglip+dinov2-base
-
-Writes index/comparison.csv.
-"""
 import sys
 import time
 from pathlib import Path
@@ -28,7 +22,6 @@ def answer(queries, vectors, index):
 
 
 def milliseconds(name, paths):
-    """Median time to encode one photo."""
     times = []
     for path in paths:
         image = Image.open(ROOT / path).convert("RGB")

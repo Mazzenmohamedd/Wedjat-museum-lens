@@ -1,13 +1,3 @@
-"""When is the first answer sure enough to be shown alone? Chooses MIN_MARGIN of search.py on val.
-
-    python index/choose_threshold.py
-
-The margin is the similarity of the first answer minus that of the second object. The threshold is the
-smallest margin with which 80% of the sure answers are right, on the visitor photos. Photos of objects
-that are not in the catalog count as wrong answers.
-
-Writes index/threshold_val.csv: how the choice works on each kind of photo.
-"""
 import pandas as pd
 
 from build_index import ROOT, encode_files
@@ -20,8 +10,6 @@ GOAL = 0.80
 
 
 def search_all(queries):
-    """Search every photo. Adds the first five answers, the margin, and whether the first answer is right:
-    the object of the photo, or one with the same title, period and medium."""
     crops = crop_files(queries.query_path)
     vectors = join([join([encode_files(name, queries.query_path), encode_files(name, crops)])
                     for name in ENCODER.split("+")])
@@ -37,13 +25,11 @@ def search_all(queries):
 
 
 def place(own, five, groups):
-    """1 when the first answer is the object or a copy of it, 0 when none of the five is."""
     own, five = groups.get(own, own), [groups.get(answer, answer) for answer in five]
     return five.index(own) + 1 if own in five else 0
 
 
 def measure(queries):
-    """How well MIN_MARGIN works on each kind of photo."""
     rows = {}
     for name in ("clean", "visitor", *DISTORTIONS, "gem"):
         part = queries[queries.photos.isin(DISTORTIONS if name == "visitor" else [name])]

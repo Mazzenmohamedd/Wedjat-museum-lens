@@ -1,9 +1,3 @@
-"""Models that turn a photo (or a sentence) into a vector. Similar photos get similar vectors.
-
-    encoder = Encoder("dinov2-base")
-    vectors = encoder.encode_images([image, ...])      # one row per photo, length 1
-    vectors = Encoder("siglip").encode_text(["bronze cat statue"])   # clip, siglip and siglip2
-"""
 import os
 from pathlib import Path
 
@@ -52,7 +46,6 @@ class Encoder:
         return timm.create_model(f"{where}:{self.source}", pretrained=True)
 
     def prepare(self, image):
-        """Pad to a square, so that no part of the object is cut off."""
         image = ImageOps.pad(image.convert("RGB"), (self.size, self.size), Image.Resampling.BICUBIC, color=GRAY)
         pixels = (np.asarray(image, np.float32) / 255 - self.mean) / self.std
         return pixels.transpose(2, 0, 1)
@@ -80,5 +73,4 @@ class Encoder:
 
 
 def as_tensor(output):
-    """Newer versions of transformers return an object instead of the vectors."""
     return output if isinstance(output, torch.Tensor) else output.pooler_output

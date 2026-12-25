@@ -10,6 +10,17 @@ Everything uses pretrained models. Only YOLO was trained, to find the object in 
 
 About 0.1 second per photo on an RTX 4060.
 
+## Use
+
+```python
+from search import is_sure, search, search_text, shared_type   # inside index/
+
+found = search(image, all_photos=True)     # [{"object_id", "similarity", "alike"}, ...], best first
+is_sure(found)                             # True: show the first answer
+shared_type(found)                         # not sure: "Scarab", or None for "maybe one of these five"
+search_text("bronze cat statue", all_photos=True)
+```
+
 ## Run
 
 ```

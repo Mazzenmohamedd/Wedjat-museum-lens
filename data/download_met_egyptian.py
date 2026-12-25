@@ -1,13 +1,3 @@
-"""
-Museum Lens: download the Met Egyptian Art catalog (department 10).  v2
-
-v2 changes:
-  - Slower and steady (the Met blocks bursts even under its stated 80 req/s).
-  - On 403 / 429 the whole downloader pauses for a minute instead of retrying fast.
-  - Only fetches objects that have images (search with hasImages=true), about half the work.
-  - Prints a status-code summary so problems are visible.
-  - Resumes from the cache in raw/ and images/ if stopped.
-"""
 import argparse, json, time, threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -76,7 +66,6 @@ SEARCH_CAP = 10000
 
 
 def search_page(extra):
-    """All IDs for one search query, paged. Returns (ids, total)."""
     ids, offset, total = [], 0, None
     while True:
         url = (f"{API}/v1.1/search?departmentId={DEPT_EGYPTIAN}&hasImages=true&q=*"
@@ -96,8 +85,6 @@ def search_page(extra):
 
 
 def search_range(lo, hi, depth=0):
-    """IDs dated between lo and hi. Splits the range while it has more than
-    SEARCH_CAP results, so the cap never cuts anything off."""
     ids, total = search_page(f"&dateBegin={lo}&dateEnd={hi}")
     if total <= SEARCH_CAP or hi - lo <= 1 or depth > 20:
         return ids
@@ -106,7 +93,6 @@ def search_range(lo, hi, depth=0):
 
 
 def ids_with_images():
-    """Object IDs in Egyptian Art that have images."""
     ids, total = search_page("")
     print(f"search total with images: {total}")
     if total > len(ids):

@@ -1,12 +1,3 @@
-"""First numbers of the project: plain DINOv2-small, no cropper and no training of the encoder.
-
-    python eval/baseline.py list                                             # which photos it needs
-    python experiments/embed.py features.npz --photos eval/baseline/photos.csv
-    python eval/baseline.py features.npz
-
-Writes eval/baseline/: metrics.json, results_*.parquet, and the predictions for the test objects
-(score them with evaluate_attributes.py) and for the GEM photos (gem_test.py score --gem).
-"""
 import json
 import sys
 from pathlib import Path
@@ -38,7 +29,6 @@ class Features:
 
 
 def search(queries, index, ids):
-    """Five best objects for each query. An object with several photos counts with its best one."""
     answers, similarity, margin = [], [], []
     for row in queries @ index.T:
         order = np.argsort(-row)[:40]
@@ -50,7 +40,6 @@ def search(queries, index, ids):
 
 
 def gem_catalog():
-    """The photos of the 19 objects of catalog_gem.parquet: columns path and object_id."""
     gem = pd.read_parquet(ROOT / "data" / "catalog_gem.parquet")
     gem["path"] = [[image, *extras] for image, extras in zip(gem.image, gem.extra_images)]
     gem = gem.explode("path")

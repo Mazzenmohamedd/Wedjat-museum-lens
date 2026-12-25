@@ -1,21 +1,3 @@
-"""Add the statues filmed by a visitor in the Grand Egyptian Museum (GEM) to the search.
-
-    python data/add_gem_videos.py
-
-Input:
-  GEM.v1i.coco/          video frames, one box around the object in each. Roboflow, MIT license:
-                         https://universe.roboflow.com/gem-v1ist/gem-pmd0b (export as COCO, unzip here)
-  data/gem_videos.csv    the objects, checked by hand: three names of the dataset are two different statues
-                         each (video tells which), and two objects are already in catalog_gem.parquet.
-                         The period is filled only when the name of the object tells it.
-Output:
-  data/catalog_gem_videos.parquet    the 52 new objects, with the columns of catalog.parquet
-  data/gem_video_photos.csv          10 photos per object for the search index
-  eval/val_gem.csv, test_gem.csv     5 photos per object to search for, half of the objects in each
-
-The train/valid/test folders of the dataset are not used: frames of the same second are in all of them.
-Here the index gets the first 40% of the video and the test photos come from the last 30%.
-"""
 import json
 from pathlib import Path
 
@@ -35,7 +17,6 @@ COLUMNS = ["path", "object_id", "x", "y", "width", "height"]
 
 
 def read_frames():
-    """One row per frame: path, label, box, and which video and frame number it is."""
     rows = []
     for part in ("train", "valid", "test"):
         data = json.loads((FRAMES / part / "_annotations.coco.json").read_text(encoding="utf-8"))
@@ -52,7 +33,6 @@ def read_frames():
 
 
 def pick(frames, start, end, count):
-    """`count` frames, evenly spaced, between two moments of the video (0 = first frame, 1 = last)."""
     last = len(frames) - 1
     return frames.iloc[np.linspace(start * last, end * last, count).astype(int)]
 

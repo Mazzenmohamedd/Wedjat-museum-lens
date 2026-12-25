@@ -1,17 +1,3 @@
-"""Does the cropper help? The same encoders and photos, with and without it.
-
-    python index/compare_cropper.py val      # decide here
-    python index/compare_cropper.py test     # the final numbers
-
-  no crop      the photos as they are
-  crop query   only the visitor's photo is cropped
-  crop both    the photos of the catalog are cropped too
-  full + crop  average of the similarity of the full photos and of the cropped ones
-
-The visitor photos are the six distortions of make_visitor_set.py; "visitor" is all of them together.
-
-Writes index/cropper_val.csv or index/cropper_test.csv.
-"""
 import sys
 
 import numpy as np
@@ -27,7 +13,6 @@ DISTORTIONS = ["angle", "blur", "glare", "crop", "background", "all"]
 
 
 def read_queries(split):
-    """All photos to search for, with the column `photos`: clean, gem or the distortion."""
     clean = pd.read_csv(ROOT / "eval" / f"{split}_multiview.csv").assign(photos="clean")
     visitor = pd.read_csv(ROOT / "eval" / f"{split}_visitor.csv")
     gem = pd.read_csv(ROOT / "eval" / f"{split}_gem.csv").assign(photos="gem")
@@ -35,7 +20,6 @@ def read_queries(split):
 
 
 def rank_of_right_object(queries, index, object_ids, right):
-    """1 when the right object is the first answer. An object counts with its most similar photo."""
     order = np.argsort(object_ids, kind="stable")
     objects, starts = np.unique(object_ids[order], return_index=True)
     ranks = []

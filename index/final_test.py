@@ -1,10 +1,3 @@
-"""The final numbers of search.py, on photos that were never used to choose anything.
-
-    python index/final_test.py
-
-Run it once, when the encoder and MIN_MARGIN are decided on val. Writes index/final_test.csv for the test set,
-and prints the real museum photos (gem_test).
-"""
 import sys
 
 import pandas as pd
@@ -19,7 +12,6 @@ from gem_test import GEM_MATCH
 
 
 def read_museum_photos():
-    """Real visitor photos. right_ids: the objects of our catalog in the photo, mostly none."""
     labels = pd.read_csv(ROOT / "gem_test" / "labels.csv")
     pages = labels.image.str.extract(r"_(\d+)\.jpg$")[0]
     return pd.DataFrame({"query_path": "gem_test/images/" + labels.image, "object_id": 0, "photos": "museum",

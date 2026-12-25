@@ -1,8 +1,3 @@
-"""Add labels and the train/val/test split: catalog_raw.parquet -> catalog.parquet.
-
-    python data/clean.py            # build
-    python data/clean.py --counts   # only print the raw value counts
-"""
 import hashlib
 import random
 import re
@@ -23,20 +18,17 @@ OTHER = "Other"
 
 
 def word_pattern(words):
-    """Regex that finds any of the words as a whole word, with an optional plural "s"."""
     longest_first = sorted(words, key=len, reverse=True)
     options = "|".join(re.escape(word) for word in longest_first)
     return re.compile(rf"(?<![^\W_])(?:{options})s?(?![^\W_])", re.IGNORECASE)
 
 
 def load_rules(section):
-    """One section of label_map.yaml -> ({class name: pattern}, pattern of the "other" words)."""
     classes = {name: word_pattern(words) for name, words in section["classes"].items()}
     return classes, word_pattern(section["other"])
 
 
 def label_period(text, classes, other):
-    """The class named in the text. Unclear text, or more than one class, is Other."""
     if "?" in text or other.search(text):
         return OTHER
     found = [name for name, pattern in classes.items() if pattern.search(text)]
@@ -44,7 +36,6 @@ def label_period(text, classes, other):
 
 
 def label_type(text, classes, other):
-    """The first class found at the start of the name: the rest is only description."""
     start = re.split(r"[,;(]", text)[0]
     if other.search(start):
         return OTHER
@@ -55,7 +46,6 @@ def label_type(text, classes, other):
 
 
 def label_material(text, classes, other):
-    """The material named first. "X (?)", or "X or Y" from two classes, is Other."""
     found = []
     for name, pattern in [*classes.items(), (OTHER, other)]:
         found += [(match.start(), match.end(), name) for match in pattern.finditer(text)]
@@ -95,7 +85,6 @@ def add_labels(df, label_map):
 
 
 def read_photo(name):
-    """(hash of the file, True if the photo is black and white)."""
     path = DATA / "images" / name
     with Image.open(path) as image:
         image.draft("RGB", (64, 64))
@@ -105,7 +94,6 @@ def read_photo(name):
 
 
 def add_photo_info(df):
-    """Add is_bw and image_group. Objects that share an identical photo get the same group."""
     photos = pd.DataFrame({
         "object_id": df.object_id,
         "name": [[image, *extras] for image, extras in zip(df.image, df.extra_images)],
@@ -125,7 +113,6 @@ def add_photo_info(df):
 
 
 def make_split(df):
-    """70/15/15 by image group, balanced over period, type and material."""
     first = df.drop_duplicates("image_group").set_index("image_group")
     labels = dict(zip(first.index, zip(first.period_label, first.type_label, first.material_label)))
     size = Counter(df.image_group)
@@ -144,7 +131,6 @@ def make_split(df):
 
 
 def add_split(df):
-    """The split is saved, so editing a label rule never moves an object between train and test."""
     path = DATA / "split.csv"
     if not path.exists():
         df.assign(split=make_split(df))[["object_id", "split"]].to_csv(path, index=False)

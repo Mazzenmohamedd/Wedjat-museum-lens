@@ -1,13 +1,3 @@
-"""Are the detailed classes better than the 8 classes? Same photos, same test objects.
-
-    python experiments/compare_labels.py features.npz                  # made by embed.py
-    python experiments/compare_labels.py features.npz --color-photos   # score only color photos
-
-Trains one simple classifier per label column on the DINOv2 features, then prints:
-  F1          macro F1 on the original classes, over all test objects
-  useful      share of test objects that get a correct answer other than "Other"
-  precision   how often the model is right when it names a class
-"""
 import sys
 from pathlib import Path
 
@@ -22,7 +12,6 @@ OTHER = "Other"
 
 
 def train(x, y, split):
-    """Try three regularization strengths and keep the best one on the validation set."""
     best_model, best_loss = None, np.inf
     for alpha in (1000, 100, 10):
         model = LogisticRegression(alpha=alpha, max_iter=300).fit(x[split == "train"], y[split == "train"])

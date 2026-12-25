@@ -38,7 +38,13 @@ test = run(search, "eval/test_multiview.csv")
 report({"test": test}, best_threshold(val, by="margin"), by="margin")
 ```
 
-`evaluate.py` explains each number. For period, material and type:
+- `same_label@1`: the first answer has the same title, period and medium as the right object.
+- `auroc`: how well the similarity, or the margin (first answer minus second), separates objects of the catalog from
+  the others. 1 is perfect, 0.5 is a guess.
+- `found`, `rejected`: with the threshold, the share of catalog objects that are accepted, and of the others that are not.
+
+For period, material and type. `predictions.csv` needs `object_id, period, material, type` for the first command, and
+`image, period, type` for the second, with an optional `match`: the object_id that the search found, or empty.
 
 ```
 python eval/evaluate_attributes.py predictions.csv        # Met test objects, balanced accuracy

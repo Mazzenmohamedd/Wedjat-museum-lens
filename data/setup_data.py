@@ -1,7 +1,3 @@
-"""Unpack the shared dataset zip into data/ (raw/, images/, catalog_raw.parquet).
-
-    python data/setup_data.py path/to/met_egyptian.zip
-"""
 import re
 import sys
 import zipfile
@@ -27,5 +23,5 @@ def main(path):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit(__doc__)
+        sys.exit("Usage: python data/setup_data.py path/to/met_egyptian.zip")
     main(sys.argv[1])

@@ -1,20 +1,3 @@
-"""Test set of visitor photos from the Grand Egyptian Museum, labeled for Wedjat.
-
-    pip install requests pandas scikit-learn
-    python experiments/gem_test.py download               # gem_test/images/*.jpg and gem_test/labels.csv
-    python experiments/gem_test.py score predictions.csv  # macro F1 for period and type
-
-In a notebook: paste this file in one cell, then call download() or score("predictions.csv") in the next.
-
-predictions.csv needs the columns: image, period, type
-and optionally: match = the object_id that the app found, empty when it says "not in the catalog".
-
-No object here is in the Met catalog, so match should be empty. After data/add_gem.py, a few photos
-show objects of the GEM catalog: use --gem (or gem=True) and those must get the right object_id.
-
-Do not train on these photos and do not tune a threshold on them.
-Photos: Wikimedia Commons. labels.csv keeps the author and license of each one: credit them.
-"""
 import argparse
 import csv
 import html
@@ -171,7 +154,7 @@ def photos():
 
 
 class SlowDown(Exception):
-    """Wikimedia asked for a long break."""
+    pass
 
 
 def get(session, url, **kw):
@@ -304,7 +287,7 @@ def score(predictions, out="gem_test", gem=False):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser()
     ap.add_argument("command", choices=["download", "score"])
     ap.add_argument("predictions", nargs="?")
     ap.add_argument("--out", default="gem_test")

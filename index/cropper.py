@@ -1,10 +1,3 @@
-"""Find the object in a photo and cut away the museum around it.
-
-    cropper = Cropper()
-    photo = cropper.crop(image)     # the same photo if no object is found
-
-The model is the YOLO of index/train_yolo.py.
-"""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -25,7 +18,6 @@ class Cropper:
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
 
     def find(self, images):
-        """For each photo the box with the best score as (left, top, right, bottom), or None."""
         found = self.model.predict(images, conf=MIN_SCORE, max_det=1, batch=BATCH, rect=False,
                                    device=self.device, verbose=False)
         return [photo.boxes.xyxy[0].tolist() if len(photo.boxes) else None for photo in found]
@@ -49,7 +41,6 @@ def read(path):
 
 
 def crop_files(paths):
-    """Save the cropped photos under checkpoints/crops/. Returns their paths, in the same order."""
     cropped = [f"{CROPS}/{path}" for path in paths]
     todo = [(path, new) for path, new in zip(paths, cropped) if not (ROOT / new).exists()]
     if todo:

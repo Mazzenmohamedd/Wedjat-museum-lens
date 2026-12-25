@@ -1,11 +1,3 @@
-"""Download more views of the objects: up to 5 photos per object, where the Met has them.
-
-    python data/download_more_photos.py
-
-The first download took at most 2 photos per object. The others are only for the search index, so
-they are kept apart: data/images_more/ (not in git) and data/more_photos.csv (path, object_id).
-catalog.parquet does not change. If it stops, run it again: it continues where it was.
-"""
 import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -21,7 +13,6 @@ MAX_PHOTOS = 5
 
 
 def missing_photos(df):
-    """(object_id, url, file name) of every photo that is not in data/images yet."""
     photos = []
     for object_id, extras in zip(df.object_id, df.extra_images):
         record = json.loads((DATA / "raw" / f"{object_id}.json").read_text(encoding="utf-8"))

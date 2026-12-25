@@ -1,9 +1,3 @@
-"""Train YOLO to find the object that a visitor photographs. A few minutes on a GPU.
-
-    pip install ultralytics
-    python index/make_yolo_data.py
-    python index/train_yolo.py          # writes checkpoints/yolo.pt
-"""
 import shutil
 from pathlib import Path
 

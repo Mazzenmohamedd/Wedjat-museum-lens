@@ -1,10 +1,3 @@
-"""DINOv2 features of the main photo of every object. Runs on CPU or GPU, needs torch and transformers.
-
-    python experiments/embed.py features.npz [--gray] [--model facebook/dinov2-small] [--limit N]
-    python experiments/embed.py features.npz --photos eval/index_photos.csv eval/test_multiview.csv
-
-With --photos: the photos in the first column of these files. The output then has "path" instead of "object_id".
-"""
 import argparse
 import time
 from pathlib import Path

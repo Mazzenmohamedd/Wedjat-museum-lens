@@ -1,10 +1,3 @@
-"""Which encoder understands a sentence best? 20 sentences, in English and in Arabic.
-
-    python index/compare_text.py siglip clip siglip2
-
-An answer is right when the name and the medium of the object match the patterns in text_queries.csv.
-The score is the share of right answers among the first ten. Writes index/text_scores.csv.
-"""
 import sys
 
 import pandas as pd
@@ -16,7 +9,6 @@ from search import join, nearest
 
 
 def right_objects(queries, object_ids):
-    """For each sentence: the objects of the index that match it."""
     catalog = pd.concat([pd.read_parquet(file) for file in ROOT.glob("data/catalog*.parquet")
                          if file.stem != "catalog_raw"])
     catalog = catalog[catalog.object_id.isin(object_ids)].fillna("")

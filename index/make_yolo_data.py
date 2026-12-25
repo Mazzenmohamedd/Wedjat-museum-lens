@@ -1,16 +1,3 @@
-"""Photos with a box around the object, to train the YOLO cropper.
-
-    python index/make_yolo_data.py      # needs data/add_gem_videos.py and gem_test/images
-
-Three kinds of photos:
-  video frames of the GEM statues, with the boxes of the dataset
-  Met objects cut out and pasted on a blurred museum hall, for scarabs, amulets, vessels...
-  every fourth Met object stays in its studio photo
-No test object is used: from GEM the objects of eval/val_gem.csv, from the Met the train split.
-The halls are video frames too, not the gem_test photos that the test set uses.
-
-Output: yolo_data/ (not in git), in the format of ultralytics: images/, labels/ and data.yaml.
-"""
 import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -32,7 +19,6 @@ CHECK_OBJECTS = 5
 
 
 def gem_frames():
-    """Frames of the val objects: path, object_id and box."""
     objects = pd.read_csv(ROOT / "data" / "gem_videos.csv", keep_default_na=False)
     objects = objects[objects.object_id.isin(pd.read_csv(ROOT / "eval" / "val_gem.csv").object_id)]
     frames, chosen = read_frames(), []
@@ -44,13 +30,11 @@ def gem_frames():
 
 
 def write_label(name, part, left, top, width, height):
-    """One line per photo: class 0, center and size as shares of the photo."""
     text = f"0 {left + width / 2:.5f} {top + height / 2:.5f} {width:.5f} {height:.5f}\n"
     (OUT / "labels" / part / f"{name}.txt").write_text(text)
 
 
 def make_met_photo(job):
-    """A Met object in its studio photo, or 20 to 80 percent of a hall and anywhere in it."""
     path, hall_path, name, part, seed = job
     rng = np.random.default_rng(seed)
     image, hall = cv2.imread(str(ROOT / path)), cv2.imread(str(ROOT / hall_path))

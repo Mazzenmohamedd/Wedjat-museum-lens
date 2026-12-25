@@ -1,13 +1,3 @@
-"""Encode every photo that the search may answer with.
-
-    python index/build_index.py siglip
-    python index/build_index.py dinov3-base
-
-Writes two files with object_id and x. One row per photo: the vector of the whole photo and the one of the
-cropped photo, side by side.
-  checkpoints/dinov3-base.npz       for every measurement: without the photos of the val and test sets
-  checkpoints/dinov3-base_all.npz   for the app: every photo we have. Never measure with it, it knows the answers
-"""
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -27,12 +17,10 @@ SAVE_EVERY = 1600
 
 
 def index_photos():
-    """The photos for measuring: Met (eval/index_photos.csv), GEM videos, and the GEM catalog."""
     return with_gem([pd.read_csv(ROOT / "eval" / "index_photos.csv")])
 
 
 def all_photos():
-    """The photos for the app: also those of the val and test sets."""
     met = explode_photos(pd.read_parquet(ROOT / "data" / "catalog.parquet"), "data/images/")
     more = pd.read_csv(ROOT / "data" / "more_photos.csv")
     videos = [pd.read_csv(ROOT / "eval" / f"{split}_gem.csv").rename(columns={"query_path": "path"})
@@ -41,7 +29,6 @@ def all_photos():
 
 
 def explode_photos(catalog, folder):
-    """One row per photo instead of one per object."""
     paths = [[folder + name for name in (image, *extras)] for image, extras in zip(catalog.image, catalog.extra_images)]
     return catalog.assign(path=paths).explode("path")
 
@@ -55,11 +42,6 @@ def with_gem(photos):
 
 
 def encode_files(name, paths):
-    """Vectors of the photo files, in the same order.
-
-    Every vector is kept in checkpoints/<name>_photos.npz, so a photo is encoded only once,
-    and a run that was stopped continues where it was.
-    """
     cache = CHECKPOINTS / f"{name}_photos.npz"
     done = {}
     if cache.exists():
@@ -87,7 +69,6 @@ def encode_files(name, paths):
 
 
 def save(file, **arrays):
-    """Write next to the file first: stopping in the middle never leaves half a file."""
     partial = file.with_name("partial_" + file.name)
     np.savez(partial, **arrays)
     partial.replace(file)
