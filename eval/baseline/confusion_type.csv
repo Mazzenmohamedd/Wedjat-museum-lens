@@ -1,0 +1,16 @@
+type_detailed,Amulet,Coffin/Mummy/Mask,Facsimile,Funerary cone,Inlay/Tile,Jewelry,Ostracon/Papyrus,Scarab,Seal/Sealing,Shabti,Statue/Statuette,Stela/Relief,Textile,Tool/Weapon,Vessel
+Amulet,104,2,0,0,3,5,0,4,1,0,13,1,0,1,3
+Coffin/Mummy/Mask,0,16,0,0,0,0,0,0,0,2,0,0,0,0,0
+Facsimile,0,0,50,0,0,0,0,0,0,0,0,0,0,0,0
+Funerary cone,0,0,0,48,0,0,1,0,0,0,0,0,0,0,0
+Inlay/Tile,2,2,0,0,26,0,1,0,0,0,1,3,0,0,1
+Jewelry,7,1,0,1,11,153,0,8,1,0,2,0,0,4,3
+Ostracon/Papyrus,0,0,0,0,1,0,40,0,0,0,0,0,0,0,0
+Scarab,2,0,0,1,2,4,0,157,4,0,0,0,0,1,1
+Seal/Sealing,3,0,0,1,0,0,0,3,160,0,0,2,0,0,1
+Shabti,0,1,0,0,0,1,0,0,0,132,4,0,0,0,0
+Statue/Statuette,8,4,0,0,0,0,0,0,1,1,93,3,0,0,2
+Stela/Relief,0,2,2,1,5,0,1,0,1,0,0,151,0,0,0
+Textile,0,0,0,0,0,0,0,0,0,0,0,0,33,2,0
+Tool/Weapon,0,0,0,0,0,4,0,0,1,0,0,0,0,63,2
+Vessel,2,3,0,0,8,3,4,2,3,0,4,1,0,1,144

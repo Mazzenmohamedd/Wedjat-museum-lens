@@ -6,3 +6,4 @@ PyYAML>=6.0
 Pillow>=10.4
 scikit-learn>=1.10
 tqdm
+opencv-python-headless>=4.10
