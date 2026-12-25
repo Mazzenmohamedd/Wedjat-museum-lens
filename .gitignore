@@ -16,3 +16,17 @@ kaggle.json
 
 # Features made by experiments/embed.py
 *.npz
+
+# Grand Egyptian Museum: no open license, never push. Rebuild with data/add_gem.py
+data/images_gem/
+data/catalog_gem.parquet
+
+# Test photos: rebuild with experiments/gem_test.py download
+gem_test/images/
+
+# Made by eval/make_visitor_set.py
+eval/visitor_images/
+
+# Made by eval/baseline.py
+eval/baseline/photos.csv
+eval/baseline/results_*.parquet
