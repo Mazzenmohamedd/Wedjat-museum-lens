@@ -2,5 +2,5 @@ streamlit>=1.57
 requests
 pandas
 plotly
-opencv-python
+opencv-python-headless
 numpy
