@@ -1,20 +1,3 @@
-"""Test set of visitor photos from the Grand Egyptian Museum, labeled for Wedjat.
-
-    pip install requests pandas scikit-learn
-    python experiments/gem_test.py download               # gem_test/images/*.jpg and gem_test/labels.csv
-    python experiments/gem_test.py score predictions.csv  # macro F1 for period and type
-
-In a notebook: paste this file in one cell, then call download() or score("predictions.csv") in the next.
-
-predictions.csv needs the columns: image, period, type
-and optionally: match = the object_id that the app found, empty when it says "not in the catalog".
-
-No object here is in the Met catalog, so match should be empty. After data/add_gem.py, a few photos
-show objects of the GEM catalog: use --gem (or gem=True) and those must get the right object_id.
-
-Do not train on these photos and do not tune a threshold on them.
-Photos: Wikimedia Commons. labels.csv keeps the author and license of each one: credit them.
-"""
 import argparse
 import csv
 import html
@@ -24,15 +7,10 @@ import time
 from pathlib import Path
 
 API = "https://commons.wikimedia.org/w/api.php"
-# Wikimedia asks for a contact link here, and limits clients that do not give one
 UA = "WedjatGEMTest/1.1 (https://github.com/Mazzenmohamedd/Wedjat-museum-lens; student project)"
-PAUSE = 2  # seconds between photos
-LONGEST_WAIT = 90  # if Wikimedia asks for more than this, stop and say so
+PAUSE = 2
+LONGEST_WAIT = 90
 
-# Commons page id | object | period | type | where the period comes from
-# "object" is the same for photos of the same piece: they share one vote in the score.
-# period "" = the source does not say, so the photo is not used for the period score.
-# source: commons = category or file name on Commons, known = a well-known piece recognized by eye.
 PHOTOS = """
 203068978|royal_head_white|Old Kingdom|Statue/Statuette|commons
 180795626|pair_statue_a|Old Kingdom|Statue/Statuette|commons
@@ -156,12 +134,15 @@ PHOTOS = """
 202019107|mirrors||Other|
 """
 
-# Commons page id -> object_id in catalog_gem.parquet (90,000,000 + GEM number)
 KING, QUEEN, MASK = 90048136, 90048137, 90000008
 GEM_MATCH = {
     "180637307": [MASK], "177924011": [MASK], "177924014": [MASK],
-    "181514168": [KING, QUEEN], "130971864": [KING, QUEEN],  # both statues are in the photo
+    "181514168": [KING, QUEEN], "130971864": [KING, QUEEN],
     "175626032": [QUEEN], "175626034": [KING],
+    "180644919": [91000026], "177719989": [91000026], "188697090": [91000026], "188697164": [91000026],
+    "180794611": [91000049], "177169424": [91000049],
+    "188697147": [91000008, 91000009],
+    "202019103": [91000030],
 }
 
 FIELDS = ["image", "object", "period_label", "type_label", "period_source",
@@ -173,7 +154,7 @@ def photos():
 
 
 class SlowDown(Exception):
-    """Wikimedia asked for a long break."""
+    pass
 
 
 def get(session, url, **kw):
@@ -214,7 +195,6 @@ def download(out="gem_test"):
         }).json()
         pages.update({str(p["pageid"]): p for p in data["query"]["pages"]})
 
-    # Labels that you corrected by hand in labels.csv are kept
     labels, edited = Path(out) / "labels.csv", {}
     if labels.exists():
         with open(labels, newline="", encoding="utf-8-sig") as f:
@@ -290,7 +270,6 @@ def score(predictions, out="gem_test", gem=False):
     for name in ("period", "type"):
         d = df[~df[f"{name}_label"].isin(["", "Other"])]
         classes = sorted(d[f"{name}_label"].unique())
-        # photos of the same object share one vote
         weight = 1 / d.groupby("object").image.transform("size")
         print(f"\n== {name}: {len(d)} photos, {d.object.nunique()} objects "
               "(support = objects) ==")
@@ -308,7 +287,7 @@ def score(predictions, out="gem_test", gem=False):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser()
     ap.add_argument("command", choices=["download", "score"])
     ap.add_argument("predictions", nargs="?")
     ap.add_argument("--out", default="gem_test")

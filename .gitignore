@@ -1,32 +1,34 @@
-# Python
 __pycache__/
 *.pyc
 .venv/
 
-# Data that is too big for git: rebuild it with the scripts in data/ or take it from Kaggle
 data/raw/
 data/images/
 data/_archive/
 data/kaggle_upload/
 *.tmp
 
-# Secrets
 .env
 kaggle.json
 
-# Features made by experiments/embed.py
 *.npz
 
-# Grand Egyptian Museum: no open license, never push. Rebuild with data/add_gem.py
 data/images_gem/
 data/catalog_gem.parquet
 
-# Test photos: rebuild with experiments/gem_test.py download
 gem_test/images/
 
-# Made by eval/make_visitor_set.py
 eval/visitor_images/
 
-# Made by eval/baseline.py
 eval/baseline/photos.csv
 eval/baseline/results_*.parquet
+
+data/images_more/
+
+checkpoints/
+models/
+
+GEM.v1i.coco/
+GEM.v1i.coco.zip
+
+yolo_data/

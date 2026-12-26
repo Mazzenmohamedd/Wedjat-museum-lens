@@ -1,0 +1,21 @@
+query,arabic,title,medium
+bronze cat statue,تمثال قطة من البرونز,\bcats?\b|bastet,bronze|cupr
+blue faience hippopotamus,فرس نهر من الفيانس الأزرق,hippo,faience
+scarab ring,خاتم على شكل جعران,\bring\b.*scarab|scarab.*\bring\b|signet,
+heart scarab,جعران القلب,heart scarab,
+gold necklace,قلادة من الذهب,necklace|collar|string|beads|chain,gold
+gold earrings,حلق من الذهب,earring,gold
+wooden boat model with rowers,نموذج مركب خشب ومعاه مجدفين,boat|\bship\b,wood
+eye of Horus amulet,تميمة عين حورس,wedjat|eye of horus|udjat,
+falcon statue,تمثال صقر,falcon|horus,
+seated goddess Sekhmet with a lion head,الإلهة سخمت برأس لبؤة وهي قاعدة,sakhmet|sekhmet,
+canopic jar with a human head,إناء كانوبي برأس إنسان,canopic,
+painted wooden coffin,تابوت خشب ملون,coffin|sarcophag|mummy case,wood|carton
+funerary mask,قناع جنائزي,\bmask,
+pottery jar with painted boats,إناء فخار مرسوم عليه مراكب,\bjar\b|\bvessel|\bbowl|\bvase|\bpot\b|decorated ware,pottery|ceramic|clay
+stone sphinx,أبو الهول من الحجر,sphinx,stone|granit|quartz|dior|marble|alabaster|gneiss|greywacke|basalt|steatite
+bronze statuette of Osiris,تمثال أوزوريس من البرونز,osiris,bronze|cupr
+hand mirror,مراية يد,mirror,
+papyrus with hieroglyphs,بردية عليها كتابة هيروغليفية,papyrus|book of the dead|letter|amduat,papyrus
+alabaster vase,إناء من الألباستر,vase|\bjar\b|vessel|bowl|bottle|amphora|flask|cup|dish|jug|beaker,travertine|alabaster
+crocodile figure,تمثال تمساح,crocodile|sobek,

@@ -1,14 +1,3 @@
-"""Score the predicted period, material and type of the test objects.
-
-    python eval/evaluate_attributes.py predictions.csv
-
-predictions.csv has the columns object_id, period, material, type, one row per test object.
-Objects whose true label is Other are not scored: there is no right answer for them.
-Prints the balanced accuracy (the mean over the classes, so rare classes count as much as
-common ones) and saves the confusion matrices next to the predictions.
-
-For the real visitor photos use: python experiments/gem_test.py score predictions.csv
-"""
 import sys
 from pathlib import Path
 
@@ -19,7 +8,6 @@ LABELS = {"period": "period_label", "material": "material_detailed", "type": "ty
 
 
 def score(predictions):
-    """{label: (balanced accuracy, recall per class, confusion matrix)}"""
     df = pd.read_parquet(ROOT / "data" / "catalog.parquet", columns=["object_id", "split", *LABELS.values()])
     test = df[df.split == "test"].merge(predictions, on="object_id", validate="one_to_one")
     if len(test) != (df.split == "test").sum():

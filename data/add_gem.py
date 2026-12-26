@@ -1,24 +1,3 @@
-"""Build a small catalog of famous Grand Egyptian Museum (GEM) objects, in the format of catalog.parquet.
-
-    python data/add_gem.py       # put this file in data/, next to clean.py
-
-Output: data/catalog_gem.parquet and data/images_gem/*.jpg (19 objects, 28 photos).
-
-It is a separate file on purpose: these objects are for the search index only, never for training
-(split = "index"), and catalog.parquet stays exactly as validate.py expects it. To search both:
-
-    met = pd.read_parquet("data/catalog.parquet")
-    gem = pd.read_parquet("data/catalog_gem.parquet")
-    index = pd.concat([met.assign(folder="images"), gem.assign(folder="images_gem")], ignore_index=True)
-    # photo path: "data/" + row.folder + "/" + row.image
-
-object_id is 90,000,000 + the GEM number, so it never meets a Met id.
-
-Texts and photos are (c) Grand Egyptian Museum, with no open license. Fine for a course project,
-but do not push the output to a public repo. Add to .gitignore:
-    data/images_gem/
-    data/catalog_gem.parquet
-"""
 import io
 import json
 import time
@@ -35,12 +14,10 @@ from clean import add_labels
 
 DATA = Path(__file__).resolve().parent
 OUT = DATA / "images_gem"
-# Records and photos collected from gem.eg, pinned to one commit
 REPO = "https://raw.githubusercontent.com/AHMED996552/GEM/a7221f3aa653f32c762e89df1e1e9bff58cfcaca/data/GEM_dataset/"
 ID_BASE = 90_000_000
-MAX_SIDE = 512  # like the Met images
+MAX_SIDE = 512
 
-# The type rules read the start of objectName. These titles do not start with the kind of object.
 OBJECT_NAMES = {
     2564: "Statuette, hawk",
     48136: "Statue, colossal, king",
@@ -49,7 +26,6 @@ OBJECT_NAMES = {
 
 
 def fetch(*urls):
-    """The first URL that answers. Each one is tried 3 times."""
     error = None
     for url in urls:
         for attempt in range(3):
@@ -64,7 +40,6 @@ def fetch(*urls):
 
 
 def crop_border(image):
-    """Cut the wide black border of the studio photos: the object fills more of the picture."""
     light = np.asarray(image.convert("L")) > 40
     rows, cols = np.where(light.mean(axis=1) > 0.01)[0], np.where(light.mean(axis=0) > 0.01)[0]
     if len(rows) == 0 or len(cols) == 0:
@@ -111,7 +86,6 @@ def main():
             "is_bw": False,
             "image_group": object_id,
             "split": "index",
-            # Not in the Met catalog: for the result page
             "title_ar": a["name"]["ar"],
             "gallery": a["gallery"]["en"],
             "description": a["description"]["en"],

@@ -1,10 +1,3 @@
-"""DINOv2 features of the main photo of every object. Runs on CPU or GPU, needs torch and transformers.
-
-    python experiments/embed.py features.npz [--gray] [--model facebook/dinov2-small] [--limit N]
-    python experiments/embed.py features.npz --photos eval/index_photos.csv eval/test_multiview.csv
-
-With --photos: the photos in the first column of these files. The output then has "path" instead of "object_id".
-"""
 import argparse
 import time
 from pathlib import Path
@@ -31,7 +24,7 @@ class Photos(torch.utils.data.Dataset):
         im = Image.open(ROOT / self.paths[i]).convert("RGB")
         if self.gray:
             im = im.convert("L").convert("RGB")
-        im = ImageOps.pad(im, (224, 224), Image.Resampling.BICUBIC, color=(128, 128, 128))  # keep the whole object
+        im = ImageOps.pad(im, (224, 224), Image.Resampling.BICUBIC, color=(128, 128, 128))
         x = (np.asarray(im) / 255 - MEAN) / STD
         return torch.from_numpy(x.transpose(2, 0, 1).astype(np.float32))
 
@@ -60,7 +53,7 @@ def main():
     out, start = [], time.time()
     with torch.inference_mode():
         for n, batch in enumerate(torch.utils.data.DataLoader(Photos(paths, args.gray), 32), 1):
-            out.append(model(batch.to(device)).pooler_output.float().cpu().numpy())      # CLS token
+            out.append(model(batch.to(device)).pooler_output.float().cpu().numpy())
             if n % 20 == 0:
                 print(f"{n * 32}/{len(paths)}  {n * 32 / (time.time() - start):.0f} images/s", flush=True)
     np.savez(args.out, **keys, x=np.concatenate(out))

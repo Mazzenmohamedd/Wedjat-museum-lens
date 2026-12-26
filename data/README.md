@@ -46,7 +46,22 @@ train = df[df.split == "train"]          # image path: "data/images/" + row.imag
 | Images | 22,154, longest side at most 512 px |
 | Objects with 2 images | 8,659 |
 
-Each object has at most 2 images, even when the Met has more.
+Each object has at most 2 images here, even when the Met has more. `download_more_photos.py` gets the others, up to
+5 per object: 8,697 photos in `images_more/`, listed in `more_photos.csv`. They are only for the search index.
+12 more are listed by the Met but do not download.
+
+## Objects of the Grand Egyptian Museum (GEM)
+
+Both are only for the search index, never for training. `catalog.parquet` does not change.
+
+- `add_gem.py` makes `catalog_gem.parquet` and `images_gem/` (object_id is 90,000,000 + the GEM number). The texts and
+  photos are (c) Grand Egyptian Museum, with no open license: **never push them to a public repo**.
+- `add_gem_videos.py` adds 52 statues from video frames, one box in each, MIT license. Export the
+  [Roboflow dataset](https://universe.roboflow.com/gem-v1ist/gem-pmd0b) as COCO and unzip it to `GEM.v1i.coco/`.
+  `gem_videos.csv` lists the objects, checked by hand. It writes `catalog_gem_videos.parquet`, `gem_video_photos.csv`
+  (10 photos per object for the index) and `eval/val_gem.csv`, `eval/test_gem.csv` (5 per object to search for). The
+  index gets the first 40% of a video and the tests the last 30%: the folders of the dataset mix frames of the same
+  second.
 
 ## `catalog.parquet`
 

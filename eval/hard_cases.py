@@ -1,11 +1,3 @@
-"""Draw 20 confident mistakes: the photo, the wrong answer, and the right object.
-
-    python eval/hard_cases.py eval/baseline
-
-Reads the results_test_*.parquet of that folder and writes hard_cases.jpg and hard_cases.csv there.
-The reason column is written by hand after looking at the pictures. A new run keeps the reasons
-of the cases that are still there.
-"""
 import sys
 from pathlib import Path
 
@@ -19,7 +11,6 @@ SIZE = 200
 
 
 def choose(folder):
-    """The mistakes with the highest similarity: 10 on clean photos, 5 on a hall background, 5 not in the catalog."""
     described = descriptions()
     clean = pd.read_parquet(folder / "results_test_multiview.parquet")
     visitor = pd.read_parquet(folder / "results_test_visitor.parquet")
@@ -28,7 +19,6 @@ def choose(folder):
                                (visitor[visitor.in_catalog & (visitor.distortion == "background")], "background", 5),
                                (clean[~clean.in_catalog], "not in the catalog", 5)):
         table = table.assign(case=case, answer=table.answers.str[0])
-        # An answer with the same title, period and medium is not interesting
         mistake = table.object_id.map(described) != table.answer.map(described)
         parts.append(table[mistake].nlargest(count, "similarity"))
     return pd.concat(parts)[["case", "query_path", "object_id", "answer", "similarity"]]

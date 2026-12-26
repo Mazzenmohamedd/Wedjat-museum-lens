@@ -1,0 +1,325 @@
+encoder,cropper,photos,count,recall@1,recall@5
+clip,no crop,clean,869,0.502,0.61
+clip,no crop,visitor,5214,0.302,0.424
+clip,no crop,angle,869,0.44,0.558
+clip,no crop,blur,869,0.356,0.529
+clip,no crop,glare,869,0.435,0.579
+clip,no crop,crop,869,0.423,0.543
+clip,no crop,background,869,0.144,0.283
+clip,no crop,all,869,0.017,0.051
+clip,no crop,gem,135,0.881,0.993
+clip,crop query,clean,869,0.372,0.507
+clip,crop query,visitor,5214,0.261,0.388
+clip,crop query,angle,869,0.366,0.497
+clip,crop query,blur,869,0.287,0.449
+clip,crop query,glare,869,0.311,0.453
+clip,crop query,crop,869,0.344,0.482
+clip,crop query,background,869,0.239,0.375
+clip,crop query,all,869,0.022,0.074
+clip,crop query,gem,135,0.719,0.867
+clip,crop both,clean,869,0.481,0.595
+clip,crop both,visitor,5214,0.326,0.436
+clip,crop both,angle,869,0.456,0.577
+clip,crop both,blur,869,0.28,0.434
+clip,crop both,glare,869,0.425,0.551
+clip,crop both,crop,869,0.433,0.547
+clip,crop both,background,869,0.333,0.442
+clip,crop both,all,869,0.029,0.067
+clip,crop both,gem,135,0.911,0.978
+clip,full + crop,clean,869,0.522,0.629
+clip,full + crop,visitor,5214,0.344,0.467
+clip,full + crop,angle,869,0.478,0.602
+clip,full + crop,blur,869,0.366,0.533
+clip,full + crop,glare,869,0.461,0.596
+clip,full + crop,crop,869,0.448,0.574
+clip,full + crop,background,869,0.285,0.425
+clip,full + crop,all,869,0.029,0.075
+clip,full + crop,gem,135,0.948,1.0
+siglip,no crop,clean,869,0.488,0.596
+siglip,no crop,visitor,5214,0.325,0.44
+siglip,no crop,angle,869,0.464,0.57
+siglip,no crop,blur,869,0.349,0.503
+siglip,no crop,glare,869,0.434,0.555
+siglip,no crop,crop,869,0.44,0.554
+siglip,no crop,background,869,0.227,0.362
+siglip,no crop,all,869,0.038,0.097
+siglip,no crop,gem,135,0.919,0.963
+siglip,crop query,clean,869,0.426,0.534
+siglip,crop query,visitor,5214,0.316,0.44
+siglip,crop query,angle,869,0.418,0.547
+siglip,crop query,blur,869,0.299,0.464
+siglip,crop query,glare,869,0.391,0.526
+siglip,crop query,crop,869,0.407,0.522
+siglip,crop query,background,869,0.327,0.464
+siglip,crop query,all,869,0.052,0.116
+siglip,crop query,gem,135,0.837,0.978
+siglip,crop both,clean,869,0.482,0.593
+siglip,crop both,visitor,5214,0.345,0.462
+siglip,crop both,angle,869,0.464,0.579
+siglip,crop both,blur,869,0.282,0.433
+siglip,crop both,glare,869,0.442,0.563
+siglip,crop both,crop,869,0.453,0.575
+siglip,crop both,background,869,0.373,0.506
+siglip,crop both,all,869,0.054,0.115
+siglip,crop both,gem,135,0.97,0.993
+siglip,full + crop,clean,869,0.503,0.601
+siglip,full + crop,visitor,5214,0.365,0.475
+siglip,full + crop,angle,869,0.493,0.593
+siglip,full + crop,blur,869,0.353,0.504
+siglip,full + crop,glare,869,0.467,0.575
+siglip,full + crop,crop,869,0.465,0.577
+siglip,full + crop,background,869,0.354,0.491
+siglip,full + crop,all,869,0.058,0.11
+siglip,full + crop,gem,135,0.963,0.985
+siglip2,no crop,clean,869,0.474,0.575
+siglip2,no crop,visitor,5214,0.31,0.418
+siglip2,no crop,angle,869,0.448,0.551
+siglip2,no crop,blur,869,0.329,0.461
+siglip2,no crop,glare,869,0.429,0.543
+siglip2,no crop,crop,869,0.422,0.536
+siglip2,no crop,background,869,0.2,0.339
+siglip2,no crop,all,869,0.031,0.077
+siglip2,no crop,gem,135,0.874,0.985
+siglip2,crop query,clean,869,0.42,0.535
+siglip2,crop query,visitor,5214,0.295,0.409
+siglip2,crop query,angle,869,0.406,0.534
+siglip2,crop query,blur,869,0.277,0.406
+siglip2,crop query,glare,869,0.377,0.495
+siglip2,crop query,crop,869,0.388,0.504
+siglip2,crop query,background,869,0.278,0.42
+siglip2,crop query,all,869,0.045,0.096
+siglip2,crop query,gem,135,0.8,0.97
+siglip2,crop both,clean,869,0.482,0.566
+siglip2,crop both,visitor,5214,0.327,0.432
+siglip2,crop both,angle,869,0.441,0.552
+siglip2,crop both,blur,869,0.259,0.406
+siglip2,crop both,glare,869,0.434,0.542
+siglip2,crop both,crop,869,0.448,0.543
+siglip2,crop both,background,869,0.339,0.463
+siglip2,crop both,all,869,0.039,0.086
+siglip2,crop both,gem,135,0.963,1.0
+siglip2,full + crop,clean,869,0.495,0.595
+siglip2,full + crop,visitor,5214,0.345,0.448
+siglip2,full + crop,angle,869,0.465,0.566
+siglip2,full + crop,blur,869,0.327,0.467
+siglip2,full + crop,glare,869,0.459,0.563
+siglip2,full + crop,crop,869,0.455,0.555
+siglip2,full + crop,background,869,0.325,0.45
+siglip2,full + crop,all,869,0.041,0.09
+siglip2,full + crop,gem,135,0.97,0.993
+dinov2-base,no crop,clean,869,0.498,0.582
+dinov2-base,no crop,visitor,5214,0.371,0.484
+dinov2-base,no crop,angle,869,0.468,0.563
+dinov2-base,no crop,blur,869,0.406,0.536
+dinov2-base,no crop,glare,869,0.45,0.568
+dinov2-base,no crop,crop,869,0.464,0.555
+dinov2-base,no crop,background,869,0.298,0.43
+dinov2-base,no crop,all,869,0.139,0.249
+dinov2-base,no crop,gem,135,0.933,1.0
+dinov2-base,crop query,clean,869,0.441,0.54
+dinov2-base,crop query,visitor,5214,0.372,0.481
+dinov2-base,crop query,angle,869,0.442,0.55
+dinov2-base,crop query,blur,869,0.39,0.506
+dinov2-base,crop query,glare,869,0.432,0.543
+dinov2-base,crop query,crop,869,0.425,0.53
+dinov2-base,crop query,background,869,0.392,0.503
+dinov2-base,crop query,all,869,0.154,0.253
+dinov2-base,crop query,gem,135,0.896,0.97
+dinov2-base,crop both,clean,869,0.476,0.567
+dinov2-base,crop both,visitor,5214,0.385,0.485
+dinov2-base,crop both,angle,869,0.474,0.554
+dinov2-base,crop both,blur,869,0.362,0.489
+dinov2-base,crop both,glare,869,0.458,0.549
+dinov2-base,crop both,crop,869,0.463,0.547
+dinov2-base,crop both,background,869,0.421,0.516
+dinov2-base,crop both,all,869,0.133,0.255
+dinov2-base,crop both,gem,135,0.926,1.0
+dinov2-base,full + crop,clean,869,0.491,0.579
+dinov2-base,full + crop,visitor,5214,0.4,0.499
+dinov2-base,full + crop,angle,869,0.481,0.568
+dinov2-base,full + crop,blur,869,0.412,0.534
+dinov2-base,full + crop,glare,869,0.47,0.566
+dinov2-base,full + crop,crop,869,0.472,0.558
+dinov2-base,full + crop,background,869,0.405,0.506
+dinov2-base,full + crop,all,869,0.159,0.262
+dinov2-base,full + crop,gem,135,0.948,1.0
+dinov3-base,no crop,clean,869,0.491,0.601
+dinov3-base,no crop,visitor,5214,0.397,0.516
+dinov3-base,no crop,angle,869,0.471,0.587
+dinov3-base,no crop,blur,869,0.414,0.551
+dinov3-base,no crop,glare,869,0.467,0.575
+dinov3-base,no crop,crop,869,0.472,0.585
+dinov3-base,no crop,background,869,0.345,0.473
+dinov3-base,no crop,all,869,0.215,0.327
+dinov3-base,no crop,gem,135,0.933,1.0
+dinov3-base,crop query,clean,869,0.471,0.578
+dinov3-base,crop query,visitor,5214,0.408,0.525
+dinov3-base,crop query,angle,869,0.458,0.58
+dinov3-base,crop query,blur,869,0.415,0.541
+dinov3-base,crop query,glare,869,0.459,0.57
+dinov3-base,crop query,crop,869,0.457,0.562
+dinov3-base,crop query,background,869,0.433,0.543
+dinov3-base,crop query,all,869,0.227,0.352
+dinov3-base,crop query,gem,135,0.963,1.0
+dinov3-base,crop both,clean,869,0.493,0.588
+dinov3-base,crop both,visitor,5214,0.426,0.532
+dinov3-base,crop both,angle,869,0.487,0.588
+dinov3-base,crop both,blur,869,0.423,0.548
+dinov3-base,crop both,glare,869,0.478,0.575
+dinov3-base,crop both,crop,869,0.48,0.574
+dinov3-base,crop both,background,869,0.468,0.551
+dinov3-base,crop both,all,869,0.221,0.358
+dinov3-base,crop both,gem,135,0.978,1.0
+dinov3-base,full + crop,clean,869,0.495,0.597
+dinov3-base,full + crop,visitor,5214,0.429,0.538
+dinov3-base,full + crop,angle,869,0.488,0.587
+dinov3-base,full + crop,blur,869,0.429,0.558
+dinov3-base,full + crop,glare,869,0.488,0.589
+dinov3-base,full + crop,crop,869,0.484,0.586
+dinov3-base,full + crop,background,869,0.45,0.55
+dinov3-base,full + crop,all,869,0.236,0.357
+dinov3-base,full + crop,gem,135,0.956,1.0
+siglip+dinov2-base,no crop,clean,869,0.51,0.597
+siglip+dinov2-base,no crop,visitor,5214,0.396,0.505
+siglip+dinov2-base,no crop,angle,869,0.493,0.59
+siglip+dinov2-base,no crop,blur,869,0.435,0.568
+siglip+dinov2-base,no crop,glare,869,0.483,0.588
+siglip+dinov2-base,no crop,crop,869,0.487,0.578
+siglip+dinov2-base,no crop,background,869,0.346,0.471
+siglip+dinov2-base,no crop,all,869,0.133,0.236
+siglip+dinov2-base,no crop,gem,135,0.933,1.0
+siglip+dinov2-base,crop query,clean,869,0.458,0.565
+siglip+dinov2-base,crop query,visitor,5214,0.392,0.5
+siglip+dinov2-base,crop query,angle,869,0.472,0.577
+siglip+dinov2-base,crop query,blur,869,0.42,0.539
+siglip+dinov2-base,crop query,glare,869,0.452,0.56
+siglip+dinov2-base,crop query,crop,869,0.442,0.551
+siglip+dinov2-base,crop query,background,869,0.419,0.518
+siglip+dinov2-base,crop query,all,869,0.146,0.257
+siglip+dinov2-base,crop query,gem,135,0.911,0.963
+siglip+dinov2-base,crop both,clean,869,0.502,0.587
+siglip+dinov2-base,crop both,visitor,5214,0.404,0.507
+siglip+dinov2-base,crop both,angle,869,0.487,0.585
+siglip+dinov2-base,crop both,blur,869,0.394,0.526
+siglip+dinov2-base,crop both,glare,869,0.482,0.567
+siglip+dinov2-base,crop both,crop,869,0.486,0.573
+siglip+dinov2-base,crop both,background,869,0.435,0.541
+siglip+dinov2-base,crop both,all,869,0.139,0.253
+siglip+dinov2-base,crop both,gem,135,0.97,1.0
+siglip+dinov2-base,full + crop,clean,869,0.51,0.601
+siglip+dinov2-base,full + crop,visitor,5214,0.414,0.521
+siglip+dinov2-base,full + crop,angle,869,0.503,0.59
+siglip+dinov2-base,full + crop,blur,869,0.432,0.556
+siglip+dinov2-base,full + crop,glare,869,0.482,0.587
+siglip+dinov2-base,full + crop,crop,869,0.489,0.575
+siglip+dinov2-base,full + crop,background,869,0.425,0.541
+siglip+dinov2-base,full + crop,all,869,0.151,0.276
+siglip+dinov2-base,full + crop,gem,135,0.963,1.0
+siglip2+dinov2-base,no crop,clean,869,0.502,0.601
+siglip2+dinov2-base,no crop,visitor,5214,0.384,0.5
+siglip2+dinov2-base,no crop,angle,869,0.482,0.585
+siglip2+dinov2-base,no crop,blur,869,0.422,0.562
+siglip2+dinov2-base,no crop,glare,869,0.472,0.58
+siglip2+dinov2-base,no crop,crop,869,0.473,0.572
+siglip2+dinov2-base,no crop,background,869,0.328,0.467
+siglip2+dinov2-base,no crop,all,869,0.127,0.232
+siglip2+dinov2-base,no crop,gem,135,0.948,1.0
+siglip2+dinov2-base,crop query,clean,869,0.461,0.563
+siglip2+dinov2-base,crop query,visitor,5214,0.39,0.498
+siglip2+dinov2-base,crop query,angle,869,0.468,0.565
+siglip2+dinov2-base,crop query,blur,869,0.402,0.536
+siglip2+dinov2-base,crop query,glare,869,0.461,0.552
+siglip2+dinov2-base,crop query,crop,869,0.455,0.557
+siglip2+dinov2-base,crop query,background,869,0.411,0.52
+siglip2+dinov2-base,crop query,all,869,0.142,0.254
+siglip2+dinov2-base,crop query,gem,135,0.904,0.978
+siglip2+dinov2-base,crop both,clean,869,0.494,0.585
+siglip2+dinov2-base,crop both,visitor,5214,0.398,0.503
+siglip2+dinov2-base,crop both,angle,869,0.484,0.578
+siglip2+dinov2-base,crop both,blur,869,0.382,0.518
+siglip2+dinov2-base,crop both,glare,869,0.48,0.57
+siglip2+dinov2-base,crop both,crop,869,0.481,0.564
+siglip2+dinov2-base,crop both,background,869,0.43,0.54
+siglip2+dinov2-base,crop both,all,869,0.132,0.252
+siglip2+dinov2-base,crop both,gem,135,0.956,1.0
+siglip2+dinov2-base,full + crop,clean,869,0.501,0.601
+siglip2+dinov2-base,full + crop,visitor,5214,0.408,0.514
+siglip2+dinov2-base,full + crop,angle,869,0.49,0.578
+siglip2+dinov2-base,full + crop,blur,869,0.422,0.551
+siglip2+dinov2-base,full + crop,glare,869,0.486,0.583
+siglip2+dinov2-base,full + crop,crop,869,0.482,0.578
+siglip2+dinov2-base,full + crop,background,869,0.42,0.529
+siglip2+dinov2-base,full + crop,all,869,0.147,0.262
+siglip2+dinov2-base,full + crop,gem,135,0.963,1.0
+siglip+dinov3-base,no crop,clean,869,0.502,0.605
+siglip+dinov3-base,no crop,visitor,5214,0.415,0.523
+siglip+dinov3-base,no crop,angle,869,0.495,0.595
+siglip+dinov3-base,no crop,blur,869,0.444,0.575
+siglip+dinov3-base,no crop,glare,869,0.491,0.586
+siglip+dinov3-base,no crop,crop,869,0.493,0.59
+siglip+dinov3-base,no crop,background,869,0.38,0.504
+siglip+dinov3-base,no crop,all,869,0.186,0.288
+siglip+dinov3-base,no crop,gem,135,0.933,1.0
+siglip+dinov3-base,crop query,clean,869,0.48,0.58
+siglip+dinov3-base,crop query,visitor,5214,0.412,0.523
+siglip+dinov3-base,crop query,angle,869,0.475,0.582
+siglip+dinov3-base,crop query,blur,869,0.428,0.554
+siglip+dinov3-base,crop query,glare,869,0.464,0.577
+siglip+dinov3-base,crop query,crop,869,0.46,0.57
+siglip+dinov3-base,crop query,background,869,0.445,0.552
+siglip+dinov3-base,crop query,all,869,0.2,0.301
+siglip+dinov3-base,crop query,gem,135,0.956,0.993
+siglip+dinov3-base,crop both,clean,869,0.512,0.597
+siglip+dinov3-base,crop both,visitor,5214,0.432,0.537
+siglip+dinov3-base,crop both,angle,869,0.507,0.595
+siglip+dinov3-base,crop both,blur,869,0.428,0.558
+siglip+dinov3-base,crop both,glare,869,0.49,0.585
+siglip+dinov3-base,crop both,crop,869,0.489,0.59
+siglip+dinov3-base,crop both,background,869,0.482,0.568
+siglip+dinov3-base,crop both,all,869,0.197,0.326
+siglip+dinov3-base,crop both,gem,135,0.985,1.0
+siglip+dinov3-base,full + crop,clean,869,0.518,0.602
+siglip+dinov3-base,full + crop,visitor,5214,0.442,0.539
+siglip+dinov3-base,full + crop,angle,869,0.513,0.6
+siglip+dinov3-base,full + crop,blur,869,0.451,0.575
+siglip+dinov3-base,full + crop,glare,869,0.503,0.59
+siglip+dinov3-base,full + crop,crop,869,0.497,0.595
+siglip+dinov3-base,full + crop,background,869,0.472,0.559
+siglip+dinov3-base,full + crop,all,869,0.213,0.315
+siglip+dinov3-base,full + crop,gem,135,0.956,1.0
+siglip2+dinov3-base,no crop,clean,869,0.506,0.598
+siglip2+dinov3-base,no crop,visitor,5214,0.41,0.521
+siglip2+dinov3-base,no crop,angle,869,0.491,0.596
+siglip2+dinov3-base,no crop,blur,869,0.43,0.567
+siglip2+dinov3-base,no crop,glare,869,0.49,0.589
+siglip2+dinov3-base,no crop,crop,869,0.486,0.588
+siglip2+dinov3-base,no crop,background,869,0.376,0.487
+siglip2+dinov3-base,no crop,all,869,0.189,0.297
+siglip2+dinov3-base,no crop,gem,135,0.963,1.0
+siglip2+dinov3-base,crop query,clean,869,0.49,0.581
+siglip2+dinov3-base,crop query,visitor,5214,0.412,0.523
+siglip2+dinov3-base,crop query,angle,869,0.472,0.586
+siglip2+dinov3-base,crop query,blur,869,0.415,0.54
+siglip2+dinov3-base,crop query,glare,869,0.475,0.579
+siglip2+dinov3-base,crop query,crop,869,0.471,0.57
+siglip2+dinov3-base,crop query,background,869,0.435,0.544
+siglip2+dinov3-base,crop query,all,869,0.203,0.322
+siglip2+dinov3-base,crop query,gem,135,0.963,1.0
+siglip2+dinov3-base,crop both,clean,869,0.502,0.597
+siglip2+dinov3-base,crop both,visitor,5214,0.425,0.531
+siglip2+dinov3-base,crop both,angle,869,0.491,0.593
+siglip2+dinov3-base,crop both,blur,869,0.419,0.543
+siglip2+dinov3-base,crop both,glare,869,0.497,0.59
+siglip2+dinov3-base,crop both,crop,869,0.488,0.58
+siglip2+dinov3-base,crop both,background,869,0.46,0.563
+siglip2+dinov3-base,crop both,all,869,0.192,0.315
+siglip2+dinov3-base,crop both,gem,135,0.978,1.0
+siglip2+dinov3-base,full + crop,clean,869,0.512,0.596
+siglip2+dinov3-base,full + crop,visitor,5214,0.429,0.536
+siglip2+dinov3-base,full + crop,angle,869,0.498,0.594
+siglip2+dinov3-base,full + crop,blur,869,0.435,0.566
+siglip2+dinov3-base,full + crop,glare,869,0.497,0.596
+siglip2+dinov3-base,full + crop,crop,869,0.493,0.588
+siglip2+dinov3-base,full + crop,background,869,0.446,0.552
+siglip2+dinov3-base,full + crop,all,869,0.204,0.318
+siglip2+dinov3-base,full + crop,gem,135,0.97,1.0

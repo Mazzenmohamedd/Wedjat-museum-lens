@@ -1,7 +1,3 @@
-"""Check data/catalog.parquet against the images and the label map. Exits 1 on any problem.
-
-    python data/validate.py
-"""
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -14,13 +10,11 @@ DATA = Path(__file__).resolve().parent
 
 
 def check_classes(df, column, classes):
-    """Every split must contain exactly the classes of the label map."""
     return [f"{column}: classes in {split} differ from the label map: {set(labels) ^ classes}"
             for split, labels in df.groupby("split")[column] if set(labels) != classes]
 
 
 def check_table(df, label_map, files):
-    """Return a list of problems (empty when the catalog is fine)."""
     bad = []
     used = [name for image, extras in zip(df.image, df.extra_images) for name in [image, *extras]]
     if df.object_id.duplicated().any():

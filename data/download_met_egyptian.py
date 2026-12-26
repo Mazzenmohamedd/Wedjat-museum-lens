@@ -1,13 +1,3 @@
-"""
-Museum Lens: download the Met Egyptian Art catalog (department 10).  v2
-
-v2 changes:
-  - Slower and steady (the Met blocks bursts even under its stated 80 req/s).
-  - On 403 / 429 the whole downloader pauses for a minute instead of retrying fast.
-  - Only fetches objects that have images (search with hasImages=true), about half the work.
-  - Prints a status-code summary so problems are visible.
-  - Resumes from the cache in raw/ and images/ if stopped.
-"""
 import argparse, json, time, threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -21,16 +11,17 @@ from tqdm import tqdm
 
 API = "https://collectionapi.metmuseum.org/public/collection"
 DEPT_EGYPTIAN = 10
-MAX_SIDE = 512        # resize images to this longest side
-MAX_EXTRA = 1         # extra views per object (for the Multi-view test set)
-API_RPS = 4           # requests / second to the collection API
-IMG_RPS = 8           # requests / second to the image server
+MAX_SIDE = 512
+MAX_EXTRA = 1
+API_RPS = 4
+IMG_RPS = 8
 WORKERS = 4
-COOLDOWN = 60         # seconds to pause everything after a 403 / 429
+COOLDOWN = 60
 
 session = requests.Session()
 session.headers["User-Agent"] = "MuseumLens-student-project (educational, Kaggle)"
 codes = Counter()
+
 
 class Limiter:
     def __init__(self, rps):
@@ -42,9 +33,11 @@ class Limiter:
                 time.sleep(d)
             self.last = time.time()
 
+
 api_lim, img_lim = Limiter(API_RPS), Limiter(IMG_RPS)
 pause_lock = threading.Lock()
 pause_until = [0.0]
+
 
 def get(url, limiter, as_json=True, tries=5):
     for i in range(tries):
@@ -68,10 +61,11 @@ def get(url, limiter, as_json=True, tries=5):
         time.sleep(2 ** i)
     return None
 
-SEARCH_CAP = 10000   # the search stops returning results after 10,000
+
+SEARCH_CAP = 10000
+
 
 def search_page(extra):
-    """All IDs for one search query, paged. Returns (ids, total)."""
     ids, offset, total = [], 0, None
     while True:
         url = (f"{API}/v1.1/search?departmentId={DEPT_EGYPTIAN}&hasImages=true&q=*"
@@ -89,26 +83,27 @@ def search_page(extra):
             break
     return ids, (total or 0)
 
+
 def search_range(lo, hi, depth=0):
-    """IDs dated between lo and hi. Splits the range while it has more than
-    SEARCH_CAP results, so the cap never cuts anything off."""
     ids, total = search_page(f"&dateBegin={lo}&dateEnd={hi}")
     if total <= SEARCH_CAP or hi - lo <= 1 or depth > 20:
         return ids
     mid = (lo + hi) // 2
     return search_range(lo, mid, depth + 1) + search_range(mid + 1, hi, depth + 1)
 
+
 def ids_with_images():
-    """Object IDs in Egyptian Art that have images."""
     ids, total = search_page("")
     print(f"search total with images: {total}")
-    if total > len(ids):                       # hit the 10,000 cap: split by date
+    if total > len(ids):
         print("search is capped, splitting by date range...")
         ids = ids + search_range(-400000, 2100)
     return list(dict.fromkeys(ids))
 
+
 def web_large(url):
     return url.replace("/original/", "/web-large/")
+
 
 def save_image(url, path):
     if path.exists():
@@ -126,13 +121,13 @@ def save_image(url, path):
     except Exception:
         return False
 
+
 def main(out):
     out = Path(out)
     raw_dir, img_dir = out / "raw", out / "images"
     raw_dir.mkdir(parents=True, exist_ok=True)
     img_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. IDs (objects with images only; falls back to the full list)
     ids_file = out / "ids_with_images.json"
     if ids_file.exists():
         ids = json.loads(ids_file.read_text())
@@ -144,7 +139,6 @@ def main(out):
         ids_file.write_text(json.dumps(ids))
     print(f"objects to fetch: {len(ids)}")
 
-    # 2. records (cached in raw/)
     def fetch_obj(oid):
         f = raw_dir / f"{oid}.json"
         if f.exists():
@@ -164,11 +158,9 @@ def main(out):
             bar.set_postfix(codes=dict(codes), refresh=False)
     print(f"records ok: {len(records)} | failed: {len(missing)} (run again to retry them)")
 
-    # 3. public domain with image
     keep = [r for r in records if r.get("isPublicDomain") and r.get("primaryImageSmall")]
     print(f"public domain with image: {len(keep)}")
 
-    # 4. images
     jobs = []
     for r in keep:
         oid = r["objectID"]
@@ -186,7 +178,6 @@ def main(out):
                 ok.add(futs[fu].name)
             bar.set_postfix(codes=dict(codes), refresh=False)
 
-    # 5. catalog table
     rows = []
     for r in keep:
         oid = r["objectID"]
@@ -210,6 +201,7 @@ def main(out):
     print(f"total images       : {int(df.n_images.sum()) if len(df) else 0}")
     print(f"images size        : {size_gb:.2f} GB")
     print(f"saved              : {out/'catalog_raw.parquet'}")
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
