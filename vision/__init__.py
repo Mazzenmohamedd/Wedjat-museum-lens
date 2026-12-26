@@ -66,6 +66,8 @@ def load_index():
 def load_catalog(columns):
     require(ROOT / "data" / "catalog.parquet", "See data/README.md")
     files = sorted(f for f in ROOT.glob("data/catalog*.parquet") if f.stem != "catalog_raw")
+    if project_module("search").PUBLIC:
+        files = [f for f in files if f.stem != "catalog_gem"]
     return pd.concat([pd.read_parquet(f, columns=columns) for f in files], ignore_index=True)
 
 

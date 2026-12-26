@@ -1,5 +1,6 @@
 import base64
 import io
+from collections import deque
 from uuid import uuid4
 
 import pillow_heif
@@ -7,7 +8,8 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from backend import passport
+import vision
+from backend import main, passport, pipeline
 from backend.catalog import FOLDER, LABELS, PERIODS, catalog
 from backend.main import app
 
@@ -17,7 +19,7 @@ MET, UNKNOWN = 329767, 1
 
 @pytest.fixture(scope="module")
 def client():
-    with TestClient(app) as client:
+    with TestClient(app, headers={"x-api-key": main.KEY}) as client:
         yield client
 
 
@@ -34,6 +36,26 @@ def size_of(response):
 
 def test_health(client):
     assert client.get("/health").json()["objects"] == len(catalog())
+
+
+def test_key_is_needed_when_it_is_set(client, monkeypatch):
+    monkeypatch.setattr(main, "KEY", "secret")
+    assert client.get("/health", headers={"x-api-key": "wrong"}).status_code == 401
+    assert client.get("/health", headers={"x-api-key": "secret"}).status_code == 200
+
+
+def test_posts_are_limited_when_the_key_is_set(client, monkeypatch):
+    monkeypatch.setattr(main, "KEY", "secret")
+    monkeypatch.setattr(main, "MAX_POSTS", 2)
+    monkeypatch.setattr(main, "last_posts", deque(maxlen=2))
+    answers = [client.post("/visit/pdf", json={}, headers={"x-api-key": "secret"}).status_code for _ in range(3)]
+    assert answers == [422, 422, 429]
+
+
+def test_public_server_hides_the_gem_website():
+    ids = set(catalog().index) | set(vision.load_index()[1].tolist())
+    hidden = ids & set(pipeline.search.GEM_WEBSITE)
+    assert bool(hidden) != pipeline.search.PUBLIC
 
 
 def test_every_label_is_translated():

@@ -4,7 +4,8 @@ import os
 import requests
 import streamlit as st
 
-BASE = os.environ.get("MUSEUM_LENS_API", "http://127.0.0.1:8000")
+BASE = os.environ.get("MUSEUM_LENS_API", "http://127.0.0.1:8000").rstrip("/")
+KEY = os.environ.get("MUSEUM_LENS_KEY", "")
 
 
 class ApiError(Exception):
@@ -17,7 +18,7 @@ class NotFound(ApiError):
 
 def call(method, path, **kwargs):
     try:
-        response = requests.request(method, BASE + path, timeout=120, **kwargs)
+        response = requests.request(method, BASE + path, timeout=120, headers={"x-api-key": KEY}, **kwargs)
     except requests.RequestException as error:
         raise ApiError(f"The backend is not reachable at {BASE}. Run: uvicorn backend.main:app") from error
     if response.status_code == 404:

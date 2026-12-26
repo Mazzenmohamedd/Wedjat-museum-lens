@@ -27,6 +27,23 @@ These files are not on GitHub, get them from the team Drive:
 pip install "torch==2.16.0+cu132" "torchvision==0.29.2+cu132" --index-url https://download.pytorch.org/whl/cu132 --extra-index-url https://pypi.org/simple
 ```
 
+## Open it to the internet
+
+Set `MUSEUM_LENS_KEY` before the server is reachable from outside. With a key the server:
+
+- answers only requests that send the key in the `x-api-key` header
+- accepts at most 60 `POST` requests in a minute
+- hides the 19 objects of the GEM website, because their photos have no open license
+
+Put `MODELS_DIR` and `MUSEUM_LENS_KEY` in `.env` (not in git), then:
+
+```
+uvicorn backend.main:app --env-file .env
+```
+
+In VS Code open Ports, forward port 8000 and make it public. In the secrets of the Streamlit app set
+`MUSEUM_LENS_API` to the forwarded address and `MUSEUM_LENS_KEY` to the same key.
+
 ## Endpoints
 
 | Page | Endpoint | Gives |

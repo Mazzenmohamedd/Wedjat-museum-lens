@@ -1,3 +1,4 @@
+import os
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -11,6 +12,8 @@ CHECKPOINTS = ROOT / "checkpoints"
 ENCODER = "siglip+dinov3-base"
 TEXT_ENCODER = "siglip"
 MIN_MARGIN = 0.033
+PUBLIC = bool(os.environ.get("MUSEUM_LENS_KEY"))
+GEM_WEBSITE = range(90_000_000, 91_000_000)
 
 
 @lru_cache
@@ -33,7 +36,11 @@ def join(vectors):
 def load_index(encoder, all_photos=False):
     ending = "_all.npz" if all_photos else ".npz"
     files = [np.load(CHECKPOINTS / (name + ending)) for name in encoder.split("+")]
-    return join([file["x"] for file in files]), files[0]["object_id"]
+    vectors, object_ids = join([file["x"] for file in files]), files[0]["object_id"]
+    if PUBLIC:
+        allowed = (object_ids < GEM_WEBSITE.start) | (object_ids >= GEM_WEBSITE.stop)
+        return vectors[allowed], object_ids[allowed]
+    return vectors, object_ids
 
 
 @lru_cache

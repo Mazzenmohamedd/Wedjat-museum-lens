@@ -1,9 +1,14 @@
+import os
+import time
+from collections import deque
 from contextlib import asynccontextmanager
+from secrets import compare_digest
 from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, Form, HTTPException, Query, Response, UploadFile
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
@@ -15,6 +20,9 @@ from .schemas import (CollectionMap, Identification, Match, NewPassport, Object,
                       Timeline, Visit)
 
 MAX_BYTES = 15 * 1024 * 1024
+KEY = os.environ.get("MUSEUM_LENS_KEY", "")
+MAX_POSTS = 60
+last_posts = deque(maxlen=MAX_POSTS)
 
 
 @asynccontextmanager
@@ -29,6 +37,19 @@ async def lifespan(app):
 app = FastAPI(title="Museum Lens", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.mount("/demo", StaticFiles(directory=catalog.FOLDER / "demo"), name="demo")
+
+
+@app.middleware("http")
+async def protect(request, call_next):
+    if KEY:
+        if not compare_digest(request.headers.get("x-api-key", "").encode(), KEY.encode()):
+            return JSONResponse({"detail": "Wrong or missing key"}, 401)
+        if request.method == "POST":
+            now = time.monotonic()
+            if len(last_posts) == MAX_POSTS and now - last_posts[0] < 60:
+                return JSONResponse({"detail": "Too many requests, try again in a minute"}, 429)
+            last_posts.append(now)
+    return await call_next(request)
 
 
 def read_photo(image: UploadFile):
