@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from ui import banner, L
+from ui import banner, L, card
 
 INDEX = Path(__file__).resolve().parents[2] / "index"
 banner(5, '𓆣', 'How Well It Sees', 'دقة العين', 'Measured results of the models.', 'نتائج قياس الموديلات.')
@@ -18,6 +18,18 @@ def show(figure):
     figure.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#F5E6C8")
     st.plotly_chart(figure, theme=None)
 
+
+final = pd.read_csv(INDEX / "final_test.csv", index_col="photos").loc["visitor"]
+st.subheader(L("Final test", "الاختبار النهائي"))
+st.caption(L("The first answer on visitor-like photos of objects in the catalog. These are two separate questions.",
+             "أول إجابة على صور تشبه صور الزوار لقطع موجودة في الكتالوج. هذان سؤالان منفصلان."))
+exact, kind = st.columns(2)
+with exact:
+    card("𓂀", L("Exact object", "القطعة نفسها"), f'{final["same object@1"]:.1%}',
+         L("It is this very object", "هي القطعة ذاتها بالضبط"))
+with kind:
+    card("𓆣", L("Type of object", "نوع القطعة"), f'{final["type@1"]:.1%}',
+         L("It is the right type, such as a statue or a vessel", "النوع صحيح، مثل تمثال أو إناء"))
 
 scores = pd.read_csv(INDEX / "cropper_val.csv").query("photos == 'visitor'")
 scores = scores[scores.encoder.isin(ENCODERS) & scores.cropper.isin(WAYS)]
