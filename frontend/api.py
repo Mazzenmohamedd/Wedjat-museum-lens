@@ -11,11 +11,17 @@ class ApiError(Exception):
     pass
 
 
+class NotFound(ApiError):
+    pass
+
+
 def call(method, path, **kwargs):
     try:
         response = requests.request(method, BASE + path, timeout=120, **kwargs)
     except requests.RequestException as error:
         raise ApiError(f"The backend is not reachable at {BASE}. Run: uvicorn backend.main:app") from error
+    if response.status_code == 404:
+        raise NotFound(f"Not found: {path}")
     if not response.ok:
         raise ApiError(f"Backend error {response.status_code}: {response.text[:200]}")
     return response

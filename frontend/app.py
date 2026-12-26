@@ -3,6 +3,8 @@ from pathlib import Path
 
 import streamlit as st
 
+import api
+import visit
 from ui import L
 
 HERE = Path(__file__).parent
@@ -29,4 +31,9 @@ with st.container(key="nav"):
 if choice and choice != st.session_state.lang:
     st.session_state.lang = choice
     st.rerun()
+try:
+    visit.restore()
+    visit.keep()
+except api.ApiError as error:
+    st.error(str(error))
 current.run()

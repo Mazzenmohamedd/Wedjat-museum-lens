@@ -9,6 +9,7 @@ import numpy as np
 import streamlit as st
 
 import api
+import visit
 
 
 def L(en, ar):
@@ -52,7 +53,8 @@ def save_passport(object_id, **extra):
     except api.ApiError as error:
         st.error(str(error))
         return
-    st.session_state.setdefault("passports", {})[object_id] = saved["passport_id"]
+    st.session_state.passports[object_id] = saved["passport_id"]
+    visit.keep()
     st.success(L("Saved to passport", "تم الحفظ في الجواز"))
 
 
