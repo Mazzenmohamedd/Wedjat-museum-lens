@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo&family=Cinzel:wght@600&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap');
+.stApp{background:#0F0D0A}
+h1,h2,h3{font-family:Cinzel,serif!important}
+.stMainBlockContainer{max-width:1200px}
+.card{display:flex;gap:1rem;align-items:center;background:#1A1612;border:1px solid #D4AF3766;border-inline-start:5px solid #D4AF37;padding:.7rem 1rem;margin-bottom:.6rem;border-radius:6px}
+.card i{font-style:normal;font-size:2.2rem;color:#D4AF37;font-family:'Noto Sans Egyptian Hieroglyphs'}
+.card span,.card small{display:block;color:#B8A57A}
+.stMainBlockContainer{max-width:1280px;padding-top:2.5rem}
+.st-key-nav{border-bottom:3px double #D4AF3799;padding-bottom:.8rem;margin-bottom:1rem}
+.st-key-nav a{justify-content:center;border:1px solid #D4AF3755;border-radius:10px;background:#1A1612;padding:.55rem .3rem;min-height:3rem}
+.st-key-nav a:hover,.st-key-nav a[aria-current="page"]{border-color:#D4AF37;background:#D4AF3726}
+[data-testid="stImage"] img{max-height:320px;object-fit:contain}
+.tile{display:flex;flex-direction:column;gap:.4rem;color:#F5E6C8}
+.tile .shot{height:260px;border-radius:8px;overflow:hidden;background:#1A1612;display:flex;align-items:center;justify-content:center}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile b,.tile small{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}
+.tile b{-webkit-line-clamp:2;height:3rem;line-height:1.5rem}.tile small{-webkit-line-clamp:1;color:#B8A57A}
+.stApp{background:radial-gradient(ellipse at top,#3a2c0c55,transparent 60%),#0F0D0A}
+.banner{position:relative;overflow:hidden;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+border:2px solid #D4AF37;border-radius:160px 160px 14px 14px;box-shadow:0 0 35px #D4AF3744;margin-bottom:1.2rem;padding:1.5rem}
+.banner .bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;filter:sepia(.9) saturate(1.8) brightness(.42);animation:zoom 18s ease-in-out infinite alternate}
+.banner>*:not(.bg){position:relative}
+.banner i{font:normal 4rem 'Noto Sans Egyptian Hieroglyphs';color:#F4D675;text-shadow:0 0 25px #D4AF37}
+.banner h1{font-size:clamp(2rem,4.5vw,3.6rem);background:linear-gradient(100deg,#B8901F 20%,#FFF0B8 40%,#B8901F 60%);background-size:250% 100%;
+-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 5s linear infinite}
+.banner p{color:#F5E6C8;margin:0;font-size:1.15rem}.banner small{position:absolute!important;bottom:4px;right:12px;color:#B8A57A;font-size:.65rem}
+@keyframes zoom{to{transform:scale(1.12)}}@keyframes shine{to{background-position:-250% 0}}
+h2,h3{color:#F4D675!important}
+.stButton button,.stDownloadButton button{border:1px solid #D4AF37;color:#F4D675;background:linear-gradient(#2a2210,#1A1612);transition:.25s}
+.stButton button:hover,.stDownloadButton button:hover,.stButton button[kind="primary"]{background:linear-gradient(135deg,#8C6A12,#F4D675,#B8901F);color:#0F0D0A;box-shadow:0 0 20px #D4AF3788}
+[data-testid="stFileUploaderDropzone"]{border:2px dashed #D4AF37;background:#D4AF3712;padding:2rem;border-radius:16px}
+[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stExpander"]{border-color:#D4AF3766!important;background:#1A1612aa}
+[data-baseweb="input"],[data-baseweb="select"]>div{border-color:#D4AF3766!important}
+.tile{transition:transform .25s}.tile:hover{transform:translateY(-6px)}

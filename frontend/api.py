@@ -1,0 +1,30 @@
+"""The frontend talks only to the backend server."""
+import os
+
+import requests
+import streamlit as st
+
+BASE = os.environ.get("MUSEUM_LENS_API", "http://127.0.0.1:8000")
+
+
+class ApiError(Exception):
+    pass
+
+
+def call(method, path, **kwargs):
+    try:
+        response = requests.request(method, BASE + path, timeout=120, **kwargs)
+    except requests.RequestException as error:
+        raise ApiError(f"The backend is not reachable at {BASE}. Run: uvicorn backend.main:app") from error
+    if not response.ok:
+        raise ApiError(f"Backend error {response.status_code}: {response.text[:200]}")
+    return response
+
+
+def get(path, **params):
+    return call("GET", path, params=params).json()
+
+
+@st.cache_data(show_spinner=False, max_entries=500)
+def picture(object_id, size=500):
+    return call("GET", f"/objects/{object_id}/image", params={"size": size}).content
