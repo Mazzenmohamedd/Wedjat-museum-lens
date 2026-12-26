@@ -1,0 +1,164 @@
+{
+  "status": "match",
+  "top_k": [
+    {
+      "object_id": 91000030,
+      "title": "Nebneheh and Barakata",
+      "period": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "material": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "",
+      "dynasty": "",
+      "medium": "",
+      "date": "",
+      "museum": "Grand Egyptian Museum",
+      "source_url": "https://universe.roboflow.com/gem-v1ist/gem-pmd0b",
+      "image_url": "/objects/91000030/image",
+      "similarity": 0.8876767158508301,
+      "alike": 1
+    },
+    {
+      "object_id": 91000029,
+      "title": "Naktmin and Tiy",
+      "period": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "material": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "",
+      "dynasty": "",
+      "medium": "",
+      "date": "",
+      "museum": "Grand Egyptian Museum",
+      "source_url": "https://universe.roboflow.com/gem-v1ist/gem-pmd0b",
+      "image_url": "/objects/91000029/image",
+      "similarity": 0.8378517627716064,
+      "alike": 1
+    },
+    {
+      "object_id": 544740,
+      "title": "Yuny and His Wife Renenutet",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "New Kingdom, Ramesside",
+      "dynasty": "Dynasty 19",
+      "medium": "Limestone, paint",
+      "date": "ca. 1299–1290 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/544740",
+      "image_url": "/objects/544740/image",
+      "similarity": 0.8087047338485718,
+      "alike": 1
+    },
+    {
+      "object_id": 558364,
+      "title": "Pair Statue of Nebwaw and His Wife, Tenethet",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "New Kingdom",
+      "dynasty": "late Dynasty 18",
+      "medium": "Sandstone, paint",
+      "date": "ca. 1386–1300 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/558364",
+      "image_url": "/objects/558364/image",
+      "similarity": 0.7882660627365112,
+      "alike": 1
+    },
+    {
+      "object_id": 543902,
+      "title": "Statue of Demedji and Hennutsen",
+      "period": {
+        "en": "Old Kingdom",
+        "ar": "الدولة القديمة"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Old Kingdom",
+      "dynasty": "Dynasty 5",
+      "medium": "Limestone, paint",
+      "date": "ca. 2465–2438 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/543902",
+      "image_url": "/objects/543902/image",
+      "similarity": 0.7832829356193542,
+      "alike": 1
+    }
+  ],
+  "shared_type": {
+    "en": "Statue/Statuette",
+    "ar": "تمثال"
+  },
+  "predicted": {
+    "period": {
+      "label": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "confidence": 0.844167172908783,
+      "sure": false
+    },
+    "material": {
+      "label": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "confidence": 0.9962526559829712,
+      "sure": true
+    },
+    "type": {
+      "label": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "confidence": 0.7949637770652771,
+      "sure": true
+    }
+  },
+  "map_point": {
+    "x": 6.784918308258057,
+    "y": 9.520389556884766
+  }
+}

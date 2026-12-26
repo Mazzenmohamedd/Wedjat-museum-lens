@@ -1,0 +1,57 @@
+[
+  {
+    "name": "hippo",
+    "photo": "/demo/hippo.jpg",
+    "result": "/demo/hippo.json",
+    "heatmap": "/demo/hippo_heatmap.jpg",
+    "title": "Hippopotamus (\"William\"), a photo that is also in the index",
+    "author": "The Met",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://www.metmuseum.org/art/collection/search/544227"
+  },
+  {
+    "name": "painted_pair",
+    "photo": "/demo/painted_pair.jpg",
+    "result": "/demo/painted_pair.json",
+    "heatmap": "/demo/painted_pair_heatmap.jpg",
+    "title": "Grand Egyptian Museum - Painted pair statue",
+    "author": "Alena Belova for Exhibo",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_-_Painted_pair_statue.jpg"
+  },
+  {
+    "name": "scribe_a",
+    "photo": "/demo/scribe_a.jpg",
+    "result": "/demo/scribe_a.json",
+    "heatmap": "/demo/scribe_a_heatmap.jpg",
+    "title": "GEM, December 22nd, 2025, by Dyolf77, ZVE07654",
+    "author": "Habib M'henni",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GEM,_December_22nd,_2025,_by_Dyolf77,_ZVE07654.jpg"
+  },
+  {
+    "name": "netjeraperef",
+    "photo": "/demo/netjeraperef.jpg",
+    "result": "/demo/netjeraperef.json",
+    "heatmap": "/demo/netjeraperef_heatmap.jpg",
+    "title": "Netjeraperef",
+    "author": "Udimu",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Netjeraperef.jpg"
+  },
+  {
+    "name": "senusret_i_head",
+    "photo": "/demo/senusret_i_head.jpg",
+    "result": "/demo/senusret_i_head.json",
+    "heatmap": "/demo/senusret_i_head_heatmap.jpg",
+    "title": "GEM, December 22nd, 2025, by Dyolf77, ZVE07675",
+    "author": "Habib M'henni",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GEM,_December_22nd,_2025,_by_Dyolf77,_ZVE07675.jpg"
+  }
+]

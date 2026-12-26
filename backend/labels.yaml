@@ -1,0 +1,47 @@
+period:
+  Predynastic: عصر ما قبل الأسرات
+  Early Dynastic: عصر الأسرات المبكرة
+  Old Kingdom: الدولة القديمة
+  Middle Kingdom: الدولة الوسطى
+  New Kingdom: الدولة الحديثة
+  Third Intermediate: عصر الانتقال الثالث
+  Late Period: العصر المتأخر
+  Ptolemaic/Roman: العصر البطلمي والروماني
+  Other: غير محدد
+
+material:
+  Faience: فيانس
+  Limestone: حجر جيري
+  Mud/Clay: طين
+  Pottery: فخار
+  Steatite: حجر الاستياتيت
+  Bronze: برونز
+  Wood: خشب
+  Gold/Metal: ذهب ومعادن
+  Glass: زجاج
+  Granite/Hard stone: جرانيت وأحجار صلبة
+  Semi-precious stone: أحجار شبه كريمة
+  Paper/Papyrus: ورق وبردي
+  Travertine: ألباستر مصري
+  Linen: كتان
+  Ivory/Bone: عاج وعظم
+  Flint: صوان
+  Other: غير محدد
+
+type:
+  Jewelry: حُلي
+  Seal/Sealing: ختم
+  Vessel: إناء
+  Scarab: جعران
+  Stela/Relief: لوحة أو نقش بارز
+  Shabti: أوشابتي
+  Amulet: تميمة
+  Statue/Statuette: تمثال
+  Tool/Weapon: أداة أو سلاح
+  Funerary cone: مخروط جنائزي
+  Inlay/Tile: تطعيم أو بلاطة
+  Facsimile: نسخة مرسومة
+  Ostracon/Papyrus: أوستراكا أو بردية
+  Textile: نسيج
+  Coffin/Mummy/Mask: تابوت أو مومياء أو قناع
+  Other: غير محدد

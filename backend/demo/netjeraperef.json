@@ -1,0 +1,164 @@
+{
+  "status": "not_sure",
+  "top_k": [
+    {
+      "object_id": 548593,
+      "title": "Stela of Senu Adoring Osiris",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Stela/Relief",
+        "ar": "لوحة أو نقش بارز"
+      },
+      "period_details": "New Kingdom",
+      "dynasty": "Dynasty 18",
+      "medium": "Limestone",
+      "date": "ca. 1386–1347 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/548593",
+      "image_url": "/objects/548593/image",
+      "similarity": 0.8691818714141846,
+      "alike": 1
+    },
+    {
+      "object_id": 547555,
+      "title": "Stela of the Overseer of the Treasurers Isi",
+      "period": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Stela/Relief",
+        "ar": "لوحة أو نقش بارز"
+      },
+      "period_details": "Middle Kingdom–Early New Kingdom",
+      "dynasty": "Dynasty 12–18",
+      "medium": "Limestone",
+      "date": "ca. 1981–1550 B.C.",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/547555",
+      "image_url": "/objects/547555/image",
+      "similarity": 0.8564647436141968,
+      "alike": 1
+    },
+    {
+      "object_id": 544794,
+      "title": "Stela of Senu",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Stela/Relief",
+        "ar": "لوحة أو نقش بارز"
+      },
+      "period_details": "New Kingdom",
+      "dynasty": "Dynasty 18",
+      "medium": "Limestone",
+      "date": "ca. 1386–1347 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/544794",
+      "image_url": "/objects/544794/image",
+      "similarity": 0.8548226356506348,
+      "alike": 1
+    },
+    {
+      "object_id": 552606,
+      "title": "Stela of Amenemopet, a Priest of Senwosret I",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Stela/Relief",
+        "ar": "لوحة أو نقش بارز"
+      },
+      "period_details": "New Kingdom",
+      "dynasty": "Dynasty 18",
+      "medium": "Limestone",
+      "date": "ca. 1491–1386 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/552606",
+      "image_url": "/objects/552606/image",
+      "similarity": 0.8459537625312805,
+      "alike": 1
+    },
+    {
+      "object_id": 545595,
+      "title": "Stela of Aamtju",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Stela/Relief",
+        "ar": "لوحة أو نقش بارز"
+      },
+      "period_details": "New Kingdom",
+      "dynasty": "Dynasty 18, early",
+      "medium": "Limestone, paint",
+      "date": "ca. 1550–1504 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/545595",
+      "image_url": "/objects/545595/image",
+      "similarity": 0.8304798603057861,
+      "alike": 1
+    }
+  ],
+  "shared_type": {
+    "en": "Stela/Relief",
+    "ar": "لوحة أو نقش بارز"
+  },
+  "predicted": {
+    "period": {
+      "label": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "confidence": 0.7931461334228516,
+      "sure": false
+    },
+    "material": {
+      "label": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "confidence": 0.9846876263618469,
+      "sure": true
+    },
+    "type": {
+      "label": {
+        "en": "Stela/Relief",
+        "ar": "لوحة أو نقش بارز"
+      },
+      "confidence": 0.8915953636169434,
+      "sure": true
+    }
+  },
+  "map_point": {
+    "x": 10.819011688232422,
+    "y": 15.205209732055664
+  }
+}
