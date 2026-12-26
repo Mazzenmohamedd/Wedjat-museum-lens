@@ -1,0 +1,161 @@
+{
+  "status": "not_sure",
+  "top_k": [
+    {
+      "object_id": 544871,
+      "title": "Head from the Statuette of a King",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Granite/Hard stone",
+        "ar": "جرانيت وأحجار صلبة"
+      },
+      "type": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "period_details": "New Kingdom",
+      "dynasty": "Dynasty 18",
+      "medium": "Basalt",
+      "date": "ca. 1479–1458 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/544871",
+      "image_url": "/objects/544871/image",
+      "similarity": 0.8688993453979492,
+      "alike": 1
+    },
+    {
+      "object_id": 545900,
+      "title": "Head from a Statuette of Amenhotep III",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Granite/Hard stone",
+        "ar": "جرانيت وأحجار صلبة"
+      },
+      "type": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "period_details": "New Kingdom",
+      "dynasty": "Dynasty 18",
+      "medium": "Diorite",
+      "date": "ca. 1386–1347 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/545900",
+      "image_url": "/objects/545900/image",
+      "similarity": 0.8567734956741333,
+      "alike": 1
+    },
+    {
+      "object_id": 545879,
+      "title": "Head of a King, Possibly Seankhkare Mentuhotep III",
+      "period": {
+        "en": "Middle Kingdom",
+        "ar": "الدولة الوسطى"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "period_details": "Middle Kingdom",
+      "dynasty": "Dynasty 11, late",
+      "medium": "Limestone",
+      "date": "ca. 2000–1988 B.C.",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/545879",
+      "image_url": "/objects/545879/image",
+      "similarity": 0.8472294807434082,
+      "alike": 1
+    },
+    {
+      "object_id": 548307,
+      "title": "Head of Hatshepsut",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Granite/Hard stone",
+        "ar": "جرانيت وأحجار صلبة"
+      },
+      "type": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "period_details": "New Kingdom",
+      "dynasty": "Dynasty 18",
+      "medium": "Granite",
+      "date": "ca. 1473–1458 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/548307",
+      "image_url": "/objects/548307/image",
+      "similarity": 0.846916913986206,
+      "alike": 1
+    },
+    {
+      "object_id": 544177,
+      "title": "Head of a King, possibly Amememhat IV",
+      "period": {
+        "en": "Middle Kingdom",
+        "ar": "الدولة الوسطى"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "period_details": "Middle Kingdom",
+      "dynasty": "Dynasty 12 (?)",
+      "medium": "Limestone",
+      "date": "ca. 1814–1805 B.C. suggested",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/544177",
+      "image_url": "/objects/544177/image",
+      "similarity": 0.8454974889755249,
+      "alike": 1
+    }
+  ],
+  "shared_type": null,
+  "predicted": {
+    "period": {
+      "label": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "confidence": 0.6150371432304382,
+      "sure": false
+    },
+    "material": {
+      "label": {
+        "en": "Granite/Hard stone",
+        "ar": "جرانيت وأحجار صلبة"
+      },
+      "confidence": 0.9823731184005737,
+      "sure": true
+    },
+    "type": {
+      "label": {
+        "en": "Coffin/Mummy/Mask",
+        "ar": "تابوت أو مومياء أو قناع"
+      },
+      "confidence": 0.4578351080417633,
+      "sure": false
+    }
+  },
+  "map_point": {
+    "x": 6.6278862953186035,
+    "y": 6.669952869415283
+  }
+}

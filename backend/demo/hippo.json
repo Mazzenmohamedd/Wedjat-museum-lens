@@ -1,0 +1,164 @@
+{
+  "status": "match",
+  "top_k": [
+    {
+      "object_id": 544227,
+      "title": "Hippopotamus (\"William\")",
+      "period": {
+        "en": "Middle Kingdom",
+        "ar": "الدولة الوسطى"
+      },
+      "material": {
+        "en": "Faience",
+        "ar": "فيانس"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Middle Kingdom",
+      "dynasty": "Dynasty 12",
+      "medium": "Faience",
+      "date": "ca. 1961–1878 B.C.",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/544227",
+      "image_url": "/objects/544227/image",
+      "similarity": 0.9977795481681824,
+      "alike": 1
+    },
+    {
+      "object_id": 545564,
+      "title": "Hippopotamus",
+      "period": {
+        "en": "Middle Kingdom",
+        "ar": "الدولة الوسطى"
+      },
+      "material": {
+        "en": "Faience",
+        "ar": "فيانس"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Middle Kingdom",
+      "dynasty": "Dynasty 12–13",
+      "medium": "Faience",
+      "date": "ca. 1981–1650 B.C.",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/545564",
+      "image_url": "/objects/545564/image",
+      "similarity": 0.850434422492981,
+      "alike": 5
+    },
+    {
+      "object_id": 545724,
+      "title": "Standing Hippopotamus",
+      "period": {
+        "en": "Middle Kingdom",
+        "ar": "الدولة الوسطى"
+      },
+      "material": {
+        "en": "Faience",
+        "ar": "فيانس"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Middle Kingdom",
+      "dynasty": "Dynasty 12–13",
+      "medium": "Faience",
+      "date": "ca. 1810–1700 B.C.",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/545724",
+      "image_url": "/objects/545724/image",
+      "similarity": 0.8369110226631165,
+      "alike": 1
+    },
+    {
+      "object_id": 545565,
+      "title": "Hippopotamus figurine",
+      "period": {
+        "en": "Middle Kingdom",
+        "ar": "الدولة الوسطى"
+      },
+      "material": {
+        "en": "Faience",
+        "ar": "فيانس"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Middle Kingdom",
+      "dynasty": "Dynasty 12–13",
+      "medium": "Faience, blue glaze",
+      "date": "ca. 1981–1640 B.C.",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/545565",
+      "image_url": "/objects/545565/image",
+      "similarity": 0.8290417194366455,
+      "alike": 2
+    },
+    {
+      "object_id": 558001,
+      "title": "Hippopotamus figurine",
+      "period": {
+        "en": "Middle Kingdom",
+        "ar": "الدولة الوسطى"
+      },
+      "material": {
+        "en": "Faience",
+        "ar": "فيانس"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Middle Kingdom",
+      "dynasty": "Dynasty 12, late–early 13",
+      "medium": "Blue faience",
+      "date": "ca. 1850–1750 B.C.",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/558001",
+      "image_url": "/objects/558001/image",
+      "similarity": 0.8136506080627441,
+      "alike": 1
+    }
+  ],
+  "shared_type": {
+    "en": "Statue/Statuette",
+    "ar": "تمثال"
+  },
+  "predicted": {
+    "period": {
+      "label": {
+        "en": "Middle Kingdom",
+        "ar": "الدولة الوسطى"
+      },
+      "confidence": 0.6689673662185669,
+      "sure": false
+    },
+    "material": {
+      "label": {
+        "en": "Faience",
+        "ar": "فيانس"
+      },
+      "confidence": 0.9524053335189819,
+      "sure": true
+    },
+    "type": {
+      "label": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "confidence": 0.9114708304405212,
+      "sure": true
+    }
+  },
+  "map_point": {
+    "x": 8.719419479370117,
+    "y": 7.005722522735596
+  }
+}

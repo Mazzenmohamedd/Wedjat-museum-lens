@@ -79,14 +79,18 @@ def shared_type(found):
     return types.pop() if len(types) == 1 and types != {"Other"} else None
 
 
+def find(vector, k=5, encoder=ENCODER, all_photos=False):
+    found = nearest(vector, *load_index(encoder, all_photos), k, load_groups())
+    for answer in found:
+        answer["alike"] = group_sizes().get(load_groups().get(answer["object_id"]), 1)
+    return found
+
+
 def search(image, k=5, encoder=ENCODER, all_photos=False):
     image = ImageOps.exif_transpose(image).convert("RGB")
     views = [image, load_cropper().crop(image)]
     vectors = [join(load_encoder(name).encode_images(views)) for name in encoder.split("+")]
-    found = nearest(join(vectors), *load_index(encoder, all_photos), k, load_groups())
-    for answer in found:
-        answer["alike"] = group_sizes().get(load_groups().get(answer["object_id"]), 1)
-    return found
+    return find(join(vectors), k, encoder, all_photos)
 
 
 def search_text(text, k=10, all_photos=False):

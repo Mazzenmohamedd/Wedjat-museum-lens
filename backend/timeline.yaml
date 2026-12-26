@@ -1,0 +1,48 @@
+- period: Predynastic
+  start: -4400
+  end: -3100
+  about:
+    en: Farming villages along the Nile, before Egypt had one king.
+    ar: قرى زراعية على ضفاف النيل قبل أن يحكم مصر ملك واحد.
+- period: Early Dynastic
+  start: -3100
+  end: -2649
+  about:
+    en: The first kings rule a united Egypt.
+    ar: أوائل الملوك يحكمون مصر الموحدة.
+- period: Old Kingdom
+  start: -2649
+  end: -2130
+  about:
+    en: The age of the great pyramids of Giza.
+    ar: عصر أهرامات الجيزة الكبرى.
+- period: Middle Kingdom
+  start: -2030
+  end: -1640
+  about:
+    en: Egypt is united again, and its literature and art flourish.
+    ar: عودة وحدة مصر وازدهار الأدب والفن.
+- period: New Kingdom
+  start: -1550
+  end: -1070
+  about:
+    en: The empire of Hatshepsut, Akhenaten, Tutankhamun and Ramesses II.
+    ar: إمبراطورية حتشبسوت وأخناتون وتوت عنخ آمون ورمسيس الثاني.
+- period: Third Intermediate
+  start: -1070
+  end: -664
+  about:
+    en: Power is divided between several rulers, then Kushite kings take over.
+    ar: انقسام الحكم بين أكثر من حاكم ثم سيطرة ملوك كوش.
+- period: Late Period
+  start: -664
+  end: -332
+  about:
+    en: Egyptian dynasties alternate with Persian rule.
+    ar: أسرات مصرية يتخللها حكم الفرس.
+- period: Ptolemaic/Roman
+  start: -332
+  end: 364
+  about:
+    en: From Alexander the Great and the Ptolemies to Roman rule.
+    ar: من الإسكندر الأكبر والبطالمة إلى الحكم الروماني.

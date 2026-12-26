@@ -1,0 +1,164 @@
+{
+  "status": "not_sure",
+  "top_k": [
+    {
+      "object_id": 543900,
+      "title": "Nikare as a scribe",
+      "period": {
+        "en": "Old Kingdom",
+        "ar": "الدولة القديمة"
+      },
+      "material": {
+        "en": "Granite/Hard stone",
+        "ar": "جرانيت وأحجار صلبة"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Old Kingdom",
+      "dynasty": "Dynasty 5",
+      "medium": "Granite, paint",
+      "date": "ca. 2420–2389 BCE or later",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/543900",
+      "image_url": "/objects/543900/image",
+      "similarity": 0.8083778619766235,
+      "alike": 1
+    },
+    {
+      "object_id": 543906,
+      "title": "Kneeling captive",
+      "period": {
+        "en": "Old Kingdom",
+        "ar": "الدولة القديمة"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Old Kingdom",
+      "dynasty": "Dynasty 6",
+      "medium": "Limestone, paint",
+      "date": "ca. 2246–2152 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/543906",
+      "image_url": "/objects/543906/image",
+      "similarity": 0.7885614633560181,
+      "alike": 1
+    },
+    {
+      "object_id": 544175,
+      "title": "Statue of an asymmetrically seated man",
+      "period": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "material": {
+        "en": "Other",
+        "ar": "غير محدد"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Middle Kingdom–Early New Kingdom",
+      "dynasty": "Dynasty 12–18",
+      "medium": "Yellow limonite (G.L.Finlay)",
+      "date": "ca. 1981–1550 B.C.",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/544175",
+      "image_url": "/objects/544175/image",
+      "similarity": 0.786525309085846,
+      "alike": 1
+    },
+    {
+      "object_id": 544692,
+      "title": "Haremhab as a Scribe of the King",
+      "period": {
+        "en": "New Kingdom",
+        "ar": "الدولة الحديثة"
+      },
+      "material": {
+        "en": "Granite/Hard stone",
+        "ar": "جرانيت وأحجار صلبة"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "New Kingdom",
+      "dynasty": "Dynasty 18",
+      "medium": "Granodiorite",
+      "date": "ca. 1328–1314 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/544692",
+      "image_url": "/objects/544692/image",
+      "similarity": 0.78074049949646,
+      "alike": 1
+    },
+    {
+      "object_id": 552339,
+      "title": "Seated Statue of the Nomarch Idu II of Dendera",
+      "period": {
+        "en": "Old Kingdom",
+        "ar": "الدولة القديمة"
+      },
+      "material": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "type": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "period_details": "Old Kingdom",
+      "dynasty": "Dynasty 6",
+      "medium": "Limestone, traces of pigment",
+      "date": "ca. 2246–2152 BCE",
+      "museum": "The Met",
+      "source_url": "https://www.metmuseum.org/art/collection/search/552339",
+      "image_url": "/objects/552339/image",
+      "similarity": 0.7719714045524597,
+      "alike": 1
+    }
+  ],
+  "shared_type": {
+    "en": "Statue/Statuette",
+    "ar": "تمثال"
+  },
+  "predicted": {
+    "period": {
+      "label": {
+        "en": "Old Kingdom",
+        "ar": "الدولة القديمة"
+      },
+      "confidence": 0.9415035247802734,
+      "sure": true
+    },
+    "material": {
+      "label": {
+        "en": "Limestone",
+        "ar": "حجر جيري"
+      },
+      "confidence": 0.55808424949646,
+      "sure": false
+    },
+    "type": {
+      "label": {
+        "en": "Statue/Statuette",
+        "ar": "تمثال"
+      },
+      "confidence": 0.9248691201210022,
+      "sure": true
+    }
+  },
+  "map_point": {
+    "x": 6.756911277770996,
+    "y": 8.78654670715332
+  }
+}
