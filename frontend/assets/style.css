@@ -5,7 +5,7 @@ h1,h2,h3{font-family:Cinzel,serif!important}
 .card{display:flex;gap:1rem;align-items:center;background:#1A1612;border:1px solid #D4AF3766;border-inline-start:5px solid #D4AF37;padding:.7rem 1rem;margin-bottom:.6rem;border-radius:6px}
 .card i{font-style:normal;font-size:2.2rem;color:#D4AF37;font-family:'Noto Sans Egyptian Hieroglyphs'}
 .card span,.card small{display:block;color:#B8A57A}
-.stMainBlockContainer{max-width:1280px;padding-top:2.5rem}
+.stMainBlockContainer{max-width:1280px;padding-top:4.75rem}
 .st-key-nav{border-bottom:3px double #D4AF3799;padding-bottom:.8rem;margin-bottom:1rem}
 .st-key-nav a{justify-content:center;border:1px solid #D4AF3755;border-radius:10px;background:#1A1612;padding:.55rem .3rem;min-height:3rem}
 .st-key-nav a:hover,.st-key-nav a[aria-current="page"]{border-color:#D4AF37;background:#D4AF3726}

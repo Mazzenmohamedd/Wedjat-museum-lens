@@ -24,8 +24,9 @@ def slides():
 
 
 # full width, and as tall as the window, on this page only
-st.html("""<style>.stMainBlockContainer{max-width:100%;padding:1.5rem 1rem 0}
-.st-key-hero iframe{height:calc(100vh - 140px)!important;min-height:480px;border:2px solid #D4AF37;border-radius:14px}
+st.html("""<style>.stMainBlockContainer{max-width:100%;padding:4.75rem 1rem 0}
+.st-key-hero iframe,.st-key-hero .stElementContainer{height:calc(100vh - 180px)!important;min-height:480px;flex:none!important}
+.st-key-hero iframe{border:2px solid #D4AF37;border-radius:14px}
 .st-key-start{width:min(340px,80%)!important;margin:-7.5rem auto 3rem;position:relative;z-index:5}
 .st-key-start button{background:linear-gradient(135deg,#8C6A12,#F4D675,#B8901F);color:#0F0D0A;border:0;
 min-height:3.6rem;font-weight:700;box-shadow:0 0 35px #D4AF37aa}</style>""")
