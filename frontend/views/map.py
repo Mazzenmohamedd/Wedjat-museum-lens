@@ -14,8 +14,8 @@ try:
     scan = st.session_state.get("scan")
     if scan:
         here = scan["result"]["map_point"]
-        figure.add_scatter(x=[here["x"]], y=[here["y"]], mode="markers", name=L("Your photo", "صورتك"),
-                           marker={"size": 20, "symbol": "star", "color": "#FFFFFF"})
+        figure.add_scattergl(x=[here["x"]], y=[here["y"]], mode="markers", name=L("Your photo", "صورتك"),
+                             marker={"size": 24, "symbol": "star", "color": "#FFFFFF", "line": {"width": 2, "color": "#000000"}})
     figure.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#F5E6C8")
     figure.update_xaxes(visible=False)
     figure.update_yaxes(visible=False)
