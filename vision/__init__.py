@@ -5,7 +5,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pillow_heif
 from PIL import Image, ImageOps
+
+pillow_heif.register_heif_opener()
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKPOINTS = ROOT / "checkpoints"
@@ -60,7 +63,7 @@ def load_index():
     vectors, object_ids = search.load_index(search.ENCODER, True)
     if len(vectors) != len(object_ids):
         raise ValueError("Index is corrupted: vectors and object_ids differ in length")
-    return np.asarray(vectors, np.float32), np.asarray(object_ids, np.int64)
+    return vectors, object_ids
 
 
 def load_catalog(columns):
@@ -81,7 +84,8 @@ def check_embedding(embedding, size):
 def embed_image(image):
     image = load_image(image)
     search = project_module("search")
-    require(CHECKPOINTS / "yolo.pt", "Run: python index/train_yolo.py")
+    if not search.ONNX:
+        require(CHECKPOINTS / "yolo.pt", "Run: python index/train_yolo.py")
     views = [image, search.load_cropper().crop(image)]
     return search.join([search.join(search.load_encoder(name).encode_images(views))
                         for name in search.ENCODER.split("+")])

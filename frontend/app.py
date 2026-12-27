@@ -4,6 +4,7 @@ from pathlib import Path
 import streamlit as st
 
 import api
+import server
 import visit
 from ui import L
 
@@ -31,6 +32,8 @@ with st.container(key="nav"):
 if choice and choice != st.session_state.lang:
     st.session_state.lang = choice
     st.rerun()
+if server.RUNS_HERE:
+    server.start()
 try:
     visit.restore()
     visit.keep()

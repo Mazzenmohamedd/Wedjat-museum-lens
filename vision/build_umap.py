@@ -2,20 +2,22 @@ import argparse
 from functools import lru_cache
 
 import joblib
+import numpy as np
 import pandas as pd
-import umap
 from sklearn.decomposition import PCA
 from sklearn.pipeline import make_pipeline
 
-from . import CHECKPOINTS, check_embedding, embed_image, load_catalog, load_index, require
+from . import CHECKPOINTS, check_embedding, embed_image, load_catalog, load_index, project_module, require
 
 MODEL_FILE = CHECKPOINTS / "catalog_umap.joblib"
 MAP_FILE = CHECKPOINTS / "catalog_umap.parquet"
 LABELS = ["period_label", "material_detailed", "type_detailed"]
 DIMENSIONS = 50
+NEIGHBORS = 5
 
 
 def build_map():
+    import umap
     vectors, object_ids = load_index()
     is_main = ~pd.Series(object_ids).duplicated().to_numpy()
     reducer = make_pipeline(PCA(DIMENSIONS, random_state=42), umap.UMAP(metric="cosine", random_state=42))
@@ -33,7 +35,21 @@ def load_reducer():
     return joblib.load(require(MODEL_FILE, "Run: python -m vision.build_umap train"))
 
 
+@lru_cache(maxsize=1)
+def load_points():
+    return pd.read_parquet(MAP_FILE, columns=["object_id", "x", "y"]).set_index("object_id")
+
+
+def near_neighbors(embedding):
+    vectors, object_ids = load_index()
+    nearest = np.argsort(-(vectors @ embedding))[:NEIGHBORS]
+    x, y = load_points().loc[object_ids[nearest]].median()
+    return {"x": float(x), "y": float(y)}
+
+
 def project_embedding(embedding):
+    if project_module("search").ONNX:
+        return near_neighbors(embedding)
     reducer = load_reducer()
     x, y = reducer.transform(check_embedding(embedding, reducer.n_features_in_))[0]
     return {"x": float(x), "y": float(y)}
