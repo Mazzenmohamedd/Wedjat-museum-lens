@@ -1,9 +1,10 @@
 import os
+import socket
 import sys
 import time
 import zipfile
 from pathlib import Path
-from threading import Thread
+from threading import Thread, enumerate as running_threads
 
 import requests
 import streamlit as st
@@ -35,16 +36,28 @@ def download(name):
     partial.replace(path)
 
 
+def is_open():
+    with socket.socket() as connection:
+        connection.settimeout(1)
+        return connection.connect_ex(("127.0.0.1", PORT)) == 0
+
+
+def run_backend():
+    import uvicorn
+    uvicorn.run("backend.main:app", port=PORT)
+
+
 @st.cache_resource(show_spinner="Opening the museum. The first visit takes a few minutes.")
 def start():
     for name in FILES:
         download(name)
-    sys.path.append(str(ROOT))
-    import uvicorn
-    server = uvicorn.Server(uvicorn.Config("backend.main:app", port=PORT))
-    thread = Thread(target=server.run, daemon=True)
-    thread.start()
-    while not server.started:
+    if str(ROOT) not in sys.path:
+        sys.path.append(str(ROOT))
+    thread = next((thread for thread in running_threads() if thread.name == "backend"), None)
+    if thread is None:
+        thread = Thread(target=run_backend, name="backend", daemon=True)
+        thread.start()
+    while not is_open():
         if not thread.is_alive():
             raise RuntimeError("The backend did not start, see the logs")
         time.sleep(0.5)

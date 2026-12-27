@@ -5,7 +5,7 @@ plotly
 opencv-python-headless
 numpy
 onnxruntime
-tokenizers
+tokenizers==0.23.3
 Pillow
 pyarrow
 PyYAML
