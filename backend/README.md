@@ -44,6 +44,33 @@ uvicorn backend.main:app --env-file .env
 In VS Code open Ports, forward port 8000 and make it public. In the secrets of the Streamlit app set
 `MUSEUM_LENS_API` to the forwarded address and `MUSEUM_LENS_KEY` to the same key.
 
+## Run it inside Streamlit, without a server
+
+With `MUSEUM_LENS_ONNX=1` the site starts the backend by itself. The models run with ONNX Runtime on the CPU, so
+`torch` is not installed. `frontend/server.py` downloads the files it needs (1.5 GB) from the GitHub release `onnx-v1`
+the first time, and `index/export_onnx.py` makes the ONNX files.
+
+```
+MUSEUM_LENS_ONNX=1 streamlit run frontend/app.py
+```
+
+On Streamlit Community Cloud put `MUSEUM_LENS_ONNX = "1"` in the secrets.
+
+- SigLIP for photos is compressed to int8, which makes it twice as fast. DINOv3 and the text model are not, because
+  compressing them changed the answers
+
+| 300 validation photos | Original | ONNX | DINOv3 also int8 |
+| --- | --: | --: | --: |
+| Right first answer | 95.7% | 95.7% | 88.0% |
+| Same first answer as the original | | 99.3% | 89.0% |
+
+These photos only compare the versions. The accuracy of the project is in `index/README.md`.
+
+- memory: 1.9 GB, 1.96 GB at most. Streamlit allows 2.7 GB. A photo takes about 3 seconds on two cores
+- the star of your photo on the map is the middle of its 5 nearest objects, not the exact UMAP position
+- the 19 objects of the GEM website are not included, because their photos have no open license
+- saved passports are lost when the app restarts
+
 ## Endpoints
 
 | Page | Endpoint | Gives |

@@ -62,6 +62,11 @@ class Encoder:
     def encode_images(self, images):
         return self.encode_prepared([self.prepare(image) for image in images])
 
+    def patches(self, image):
+        pixels = torch.from_numpy(self.prepare(image)[None]).to(self.device)
+        with torch.inference_mode():
+            return normalize(self.model.forward_features(pixels)[0, self.model.num_prefix_tokens:])
+
     def encode_text(self, texts):
         self.tokenizer = self.tokenizer or AutoTokenizer.from_pretrained(self.source)
         texts = [text.lower() for text in texts]

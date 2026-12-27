@@ -12,18 +12,25 @@ CHECKPOINTS = ROOT / "checkpoints"
 ENCODER = "siglip+dinov3-base"
 TEXT_ENCODER = "siglip"
 MIN_MARGIN = 0.033
+ONNX = bool(os.environ.get("MUSEUM_LENS_ONNX"))
 PUBLIC = bool(os.environ.get("MUSEUM_LENS_KEY"))
 GEM_WEBSITE = range(90_000_000, 91_000_000)
 
 
 @lru_cache
 def load_cropper():
+    if ONNX:
+        from onnx_models import OnnxCropper
+        return OnnxCropper()
     from cropper import Cropper
     return Cropper()
 
 
 @lru_cache
 def load_encoder(name):
+    if ONNX:
+        from onnx_models import OnnxEncoder
+        return OnnxEncoder(name)
     from encoders import Encoder
     return Encoder(name)
 
@@ -36,7 +43,8 @@ def join(vectors):
 def load_index(encoder, all_photos=False):
     ending = "_all.npz" if all_photos else ".npz"
     files = [np.load(CHECKPOINTS / (name + ending)) for name in encoder.split("+")]
-    vectors, object_ids = join([file["x"] for file in files]), files[0]["object_id"]
+    vectors = join([file["x"] for file in files]).astype(np.float32, copy=False)
+    object_ids = files[0]["object_id"]
     if PUBLIC:
         allowed = (object_ids < GEM_WEBSITE.start) | (object_ids >= GEM_WEBSITE.stop)
         return vectors[allowed], object_ids[allowed]

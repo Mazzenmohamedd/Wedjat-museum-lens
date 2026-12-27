@@ -4,7 +4,9 @@ import os
 import requests
 import streamlit as st
 
-BASE = os.environ.get("MUSEUM_LENS_API", "http://127.0.0.1:8000").rstrip("/")
+import server
+
+BASE = server.ADDRESS if server.RUNS_HERE else os.environ.get("MUSEUM_LENS_API", "http://127.0.0.1:8000").rstrip("/")
 KEY = os.environ.get("MUSEUM_LENS_KEY", "")
 
 

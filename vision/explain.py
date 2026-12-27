@@ -2,7 +2,6 @@ import argparse
 
 import cv2
 import numpy as np
-import torch
 from PIL import Image
 
 from . import ROOT, load_catalog, load_image, project_module, require
@@ -24,25 +23,23 @@ def content_box(image, size):
 
 
 def patch_features(encoder, image):
-    pixels = torch.from_numpy(encoder.prepare(image)[None]).to(encoder.device)
-    with torch.inference_mode():
-        tokens = encoder.model.forward_features(pixels)[0, encoder.model.num_prefix_tokens:]
+    tokens = encoder.patches(image)
     side = round(len(tokens) ** 0.5)
     centers = (np.arange(side) + 0.5) * encoder.size / side
     left, top, right, bottom = content_box(image, encoder.size)
     inside = np.outer((centers >= top) & (centers < bottom), (centers >= left) & (centers < right))
     if not inside.any():
         raise ValueError("Image is too narrow to explain")
-    return torch.nn.functional.normalize(tokens.float(), dim=-1), side, inside
+    return tokens, side, inside
 
 
 def patch_similarity(visitor, match):
     encoder = project_module("search").load_encoder(ENCODER)
     seen, _, seen_inside = patch_features(encoder, visitor)
     found, side, inside = patch_features(encoder, match)
-    seen = seen[torch.from_numpy(seen_inside.ravel()).to(seen.device)]
+    seen = seen[seen_inside.ravel()]
 
-    scores = (found @ seen.T).max(dim=1).values.cpu().numpy().reshape(side, side)
+    scores = (found @ seen.T).max(axis=1).reshape(side, side)
     low, high = scores[inside].min(), scores[inside].max()
     scores = np.clip((scores - low) / max(high - low, 1e-6), 0, 1).astype(np.float32)
     scores[~inside] = 0
